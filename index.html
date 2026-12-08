@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SYED MEHEDI ASHRAF | Portfolio</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#050811;color:#f8fafc;font-family:'Plus Jakarta Sans',sans-serif;line-height:1.6}
+h1,h2,h3,h4{font-family:'Outfit',sans-serif}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 15% 15%,rgba(56,189,248,.15),transparent 40%),radial-gradient(circle at 85% 75%,rgba(129,140,248,.15),transparent 45%)}
+nav{position:sticky;top:0;z-index:50;background:rgba(5,8,17,.9);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav-w{max-width:1120px;margin:auto;padding:15px 24px;display:flex;justify-content:space-between;align-items:center}
+.menu{display:flex;gap:20px;list-style:none}
+.menu a{color:#94a3b8;text-decoration:none;font-size:14px;font-weight:500}
+.menu a:hover{color:#38bdf8}
+.wrap{max-width:1120px;margin:auto;padding:0 24px}
+section{padding:68px 0}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:36px;min-height:82vh}
+.badge{display:inline-block;padding:6px 14px;border-radius:50px;font-size:13px;font-weight:600;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:#38bdf8;margin-bottom:14px}
+.hero h1{font-size:46px;font-weight:800;line-height:1.15;margin-bottom:14px}
+.hero h1 span{color:#38bdf8}
+.hero p{color:#94a3b8;font-size:16.5px;margin-bottom:24px;max-width:550px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:11px 20px;border-radius:10px;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer;border:none;transition:.25s;display:inline-block}
+.btn-b{background:linear-gradient(135deg,#0284c7,#4f46e5);color:#fff}
+.btn-b:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(56,189,248,.35)}
+.btn-d{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.15)}
+.btn-d:hover{border-color:#38bdf8;transform:translateY(-2px)}
+.p-box{display:flex;justify-content:center;animation:flt 5s ease-in-out infinite}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.p-ring{width:280px;height:280px;border-radius:24px;padding:5px;background:linear-gradient(135deg,#38bdf8,#818cf8);box-shadow:0 18px 45px rgba(56,189,248,.25)}
+.p-ring img{width:100%;height:100%;object-fit:cover;border-radius:20px;background:#0f172a}
+.tag-top{color:#38bdf8;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:2px}
+.title{font-size:32px;font-weight:700;margin:4px 0 26px}
+.card{background:rgba(17,25,45,.68);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:24px;transition:.3s}
+.card:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.45)}
+.g2{display:grid;grid-template-columns:1.45fr .55fr;gap:22px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:20px}
+.alist{list-style:none;margin:16px 0;display:flex;flex-direction:column;gap:11px}
+.alist li{padding-left:14px;border-left:3px solid #38bdf8;color:#cbd5e1;font-size:15px}
+.sstack{display:flex;flex-direction:column;gap:14px}
+.sitem{display:flex;justify-content:space-between;align-items:center;padding:18px 22px}
+.snum{font-family:'Outfit',sans-serif;font-size:26px;font-weight:800;color:#38bdf8}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{padding:6px 12px;border-radius:8px;font-size:13px;background:rgba(56,189,248,.09);border:1px solid rgba(56,189,248,.25);color:#e2e8f0}
+.estack{display:flex;flex-direction:column;gap:22px}
+.ehd{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:5px}
+.eorg{color:#818cf8;font-weight:600;font-size:14px;margin-bottom:10px}
+.edate{color:#38bdf8;font-size:13px;font-weight:600;background:rgba(56,189,248,.1);padding:4px 12px;border-radius:20px}
+.eul{padding-left:18px;color:#94a3b8;font-size:14.5px;display:flex;flex-direction:column;gap:6px}
+.crow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.crow:last-child{border:none;padding-bottom:0}
+.cbtn{padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;background:rgba(56,189,248,.12);color:#38bdf8;border:1px solid rgba(56,189,248,.35)}
+.cbtn:hover{background:#0284c7;color:#fff}
+.toast{position:fixed;bottom:22px;right:22px;background:#0284c7;color:#fff;padding:11px 18px;border-radius:10px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:99}
+.toast.show{opacity:1}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:100;align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex}
+.mcard{background:#0f172a;border:1px solid #38bdf8;border-radius:16px;padding:24px;width:100%;max-width:420px}
+.inp{width:100%;padding:11px;border-radius:8px;margin-bottom:12px;background:#050811;border:1px solid rgba(255,255,255,.15);color:#fff}
+@media(max-width:820px){.hero,.g2{grid-template-columns:1fr}.hero{text-align:center}.btns{justify-content:center}.menu{display:none}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="toast" id="toast">Email copied: syedmehediashraf@gmail.com</div>
+
+<nav><div class="nav-w">
+<ul class="menu">
+<li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li>
+<li><a href="#education">Education</a></li><li><a href="#certifications">Certifications</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li>
+</ul>
+<div class="btns">
+<button onclick="document.getElementById('addM').classList.add('show')" class="btn btn-d" style="padding:7px 14px;font-size:13px">+ Add Project</button>
+<a href="#contact" class="btn btn-b" style="padding:7px 16px">Hire Me</a>
+</div>
+</div></nav>
+
+<div class="wrap">
+<section class="hero">
+<div>
+<div class="badge">Open to Automation, AI Video & Data Projects</div>
+<h1>Hi, I'm <br><span>SYED MEHEDI ASHRAF</span></h1>
+<p>Multi-Skilled Freelancer specializing in <strong>AI Automation Workflows</strong>, <strong>Faceless AI Video Production</strong>, and <strong>Data Support & Analytics</strong>. Helping businesses keep data clean and scale faster.</p>
+<div class="btns">
+<a href="#projects" class="btn btn-b">Explore My Work</a>
+<a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="btn btn-d">LinkedIn Profile</a>
+<a href="https://google.com" target="_blank" rel="noopener noreferrer" onclick="cpMail()" class="btn btn-d">Email Me</a>
+</div>
+</div>
+<div class="p-box"><div class="p-ring"><img src="profile.png" alt="Syed Mehedi Ashraf" onerror="this.src='https://ui-avatars.com'"></div></div>
+</section>
+
+<section id="about">
+<div class="tag-top">Introduction</div><h2 class="title">About Me</h2>
+<div class="g2">
+<div class="card">
+<p style="color:#e2e8f0;font-size:15.5px">I am a multi-skilled freelancer with <strong>4+ years of hands-on experience</strong> in customer data operations and academic support. I work with global clients on three main areas:</p>
+<ul class="alist">
+<li><strong>Data Support:</strong> Organizing, tracking, and preparing reports using spreadsheets, Power BI, and SQL to keep business data clean and usable.</li>
+<li><strong>AI & Automation:</strong> Building automated workflows (n8n & Make) and AI pipelines to eliminate repetitive manual work.</li>
+<li><strong>Video Creation:</strong> Producing ready-to-upload 9:16 faceless YouTube Shorts with AI voiceovers, subtitles, and cinematic stock footage.</li>
+</ul>
+<p style="margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);color:#94a3b8;font-size:14px">Dhaka, Bangladesh | +8801918151918 | syedmehediashraf@gmail.com</p>
+</div>
+<div class="sstack">
+<div class="card sitem"><div><h4>Experience</h4><span style="color:#94a3b8;font-size:13px">Data & Operations</span></div><div class="snum">4+ Years</div></div>
+<div class="card sitem"><div><h4>Certifications</h4><span style="color:#94a3b8;font-size:13px">Google Verified</span></div><div class="snum">07</div></div>
+<div class="card sitem"><div><h4>B.Sc. CGPA</h4><span style="color:#94a3b8;font-size:13px">East West Univ.</span></div><div class="snum">3.74</div></div>
+</div>
+</div>
+</section>
+
+<section id="skills">
+<div class="tag-top">Capabilities</div><h2 class="title">Technical & Professional Skills</h2>
+<div class="g3">
+<div class="card"><h3>Data & Analytics</h3><div class="pills"><span class="pill">Data Analysis</span><span class="pill">Power BI</span><span class="pill">SQL</span><span class="pill">Advanced MS Excel</span><span class="pill">Python</span><span class="pill">LaTeX</span></div></div>
+<div class="card"><h3>AI & Automation</h3><div class="pills"><span class="pill">n8n Workflows</span><span class="pill">Make (Integromat)</span><span class="pill">AI Video Generation</span><span class="pill">YouTube Shorts</span><span class="pill">Prompt Engineering</span></div></div>
+<div class="card"><h3>Professional Strengths</h3><div class="pills"><span class="pill">Problem-Solving</span><span class="pill">Strategic Planning</span><span class="pill">Operations</span><span class="pill">Budget Management</span><span class="pill">Communication</span></div></div>
+</div>
+</section>
+
+<section id="experience">
+<div class="tag-top">Career Path</div><h2 class="title">Professional Experience</h2>
+<div class="estack">
+<div class="card"><div class="ehd"><h3>AI Video Creator & Automation Freelancer</h3><span class="edate">January 2026 - Present</span></div><div class="eorg">Self-employed | Global Clients</div><ul class="eul"><li>Creating faceless YouTube Shorts using AI tools for global clients across motivation, education, and finance niches.</li><li>Building simple automation workflows to streamline repetitive content and data tasks.</li></ul></div>
+<div class="card"><div class="ehd"><h3>Caregiving (Career Break)</h3><span class="edate">Mar 2023 - Present · 3 yrs 10 mos</span></div><div class="eorg">Compassionate Leave | Dhaka, Bangladesh</div><ul class="eul"><li>Took a structured career break on compassionate grounds to attend to urgent family responsibilities.</li><li>Maintained professional skills by working on freelance projects, building AI video workflows, and supporting clients with data tasks.</li></ul></div>
+<div class="card"><div class="ehd"><h3>Digital Service Officer</h3><span class="edate">May 2021 - December 2022</span></div><div class="eorg">eZone HRM Limited (under bKash Limited)</div><ul class="eul"><li>Conducted thorough analysis of customer issues and delivered effective solutions on digital platforms.</li><li>Ensured comprehensive understanding of customer needs and proactively resolved complex queries.</li></ul></div>
+<div class="card"><div class="ehd"><h3>Teaching Assistant & Undergraduate TA</h3><span class="edate">September 2018 - April 2021</span></div><div class="eorg">East West University</div><ul class="eul"><li>Maintained accurate student records including grades and attendance, contributing data for program enhancements.</li><li>Assisted faculty with academic administration, digital file organization, and student instruction.</li></ul></div>
+</div>
+</section>
+
+<section id="education">
+<div class="tag-top">Academic Background</div><h2 class="title">Education</h2>
+<div class="g3">
+<div class="card"><span class="edate">2015 - 2019</span><h3 style="margin:12px 0 6px">East West University</h3><p style="color:#cbd5e1;font-size:14.5px;margin-bottom:8px">B.Sc. in Information and Communications Engineering</p><p style="color:#38bdf8;font-weight:700">CGPA: 3.74 / 4.00</p></div>
+<div class="card"><span class="edate">2013</span><h3 style="margin:12px 0 6px">Government Science College</h3><p style="color:#cbd5e1;font-size:14.5px;margin-bottom:8px">Higher Secondary Certificate (HSC) — Science</p><p style="color:#38bdf8;font-weight:700">GPA: 4.80 / 5.00</p></div>
+<div class="card"><span class="edate">2011</span><h3 style="margin:12px 0 6px">Motijheel Govt. Boys' High School</h3><p style="color:#cbd5e1;font-size:14.5px;margin-bottom:8px">Secondary School Certificate (SSC) — Science</p><p style="color:#38bdf8;font-weight:700">GPA: 5.00 / 5.00</p></div>
+</div>
+</section>
+
+<section id="certifications">
+<div class="tag-top">Credentials</div><h2 class="title">Google Professional Certifications</h2>
+<div class="card" id="cList"></div>
+</section>
+
+<section id="projects">
+<div class="tag-top">Portfolio</div><h2 class="title">Selected Works & Projects</h2>
+<div class="g3" id="pGrid"></div>
+</section>
+
+<section id="contact">
+<div class="tag-top">Collaborate</div><h2 class="title">Get In Touch</h2>
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px">
+<div><h3 style="margin-bottom:6px">Let's build something automated together</h3><p style="color:#94a3b8;font-size:15px">Dhaka, Bangladesh • +88 01918 151918 • syedmehediashraf@gmail.com</p></div>
+<div class="btns">
+<a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="btn btn-d">LinkedIn Profile</a>
+<a href="https://google.com" target="_blank" rel="noopener noreferrer" onclick="cpMail()" class="btn btn-b">Email Me</a>
+</div>
+</div>
+</section>
+</div>
+
+<footer style="text-align:center;padding:26px;border-top:1px solid rgba(255,255,255,.08);color:#94a3b8;font-size:14px">2026 Syed Mehedi Ashraf. All Rights Reserved.</footer>
+
+<div class="modal" id="addM"><div class="mcard">
+<h3 style="color:#38bdf8;margin-bottom:12px">Add New Project</h3>
+<input type="text" id="nT" class="inp" placeholder="Project Title">
+<textarea id="nD" rows="3" class="inp" placeholder="Project description & tools used..."></textarea>
+<input type="text" id="nL" class="inp" placeholder="Project / Demo Link (optional)">
+<div style="display:flex;gap:10px"><button class="btn btn-b" onclick="addP()" style="flex:1">Add Project</button><button class="btn btn-d" onclick="document.getElementById('addM').classList.remove('show')">Cancel</button></div>
+</div></div>
+
+<script>
+const certs=[
+{t:"Share Data through the Art of Visualization",d:"March 2023 - April 2023",f:"course certificate/6.pdf"},
+{t:"Analyze Data to Answer Questions",d:"March 2023 - April 2023",f:"course certificate/5.pdf"},
+{t:"Process Data from Dirty to Clean",d:"March 2023 - April 2023",f:"course certificate/4.pdf"},
+{t:"Prepare Data for Exploration",d:"January 2023 - February 2023",f:"course certificate/3.pdf"},
+{t:"Ask Questions to Make Data-Driven Decisions",d:"January 2023 - February 2023",f:"course certificate/2.pdf"},
+{t:"Foundations: Data, Data, Everywhere",d:"December 2022 - January 2023",f:"course certificate/1.pdf"}
+];
+const cb=document.getElementById('cList');
+certs.forEach(c=>{cb.innerHTML+=`<div class="crow"><div><div style="font-weight:600">${c.t}</div><div style="color:#94a3b8;font-size:13px">${c.d}</div></div><a href="${c.f}" target="_blank" class="cbtn">View Certificate</a></div>`});
+
+let projs=[
+{t:"AI Automation Workflows",d:"Built automated workflows using n8n and Make to streamline repetitive business processes, reducing manual effort by 60-80%.",l:"#contact"},
+{t:"Faceless AI Video Production",d:"Created faceless YouTube Shorts channels with AI voiceovers, dynamic subtitles, and cinematic stock footage for global clients.",l:"#contact"},
+{t:"Data Support & Analytics",d:"Organized, tracked, and prepared customer data reports using spreadsheets, SQL, and Power BI for business intelligence.",l:"#contact"}
+];
+function rP(){const g=document.getElementById('pGrid');g.innerHTML='';projs.forEach(p=>{g.innerHTML+=`<div class="card"><h3 style="margin-bottom:8px">${p.t}</h3><p style="color:#94a3b8;font-size:14.5px;margin-bottom:14px">${p.d}</p><a href="${p.l}" style="color:#38bdf8;text-decoration:none;font-weight:600;font-size:14px">View Details -></a></div>`})}
+rP();
+function cpMail(){if(navigator.clipboard)navigator.clipboard.writeText('syedmehediashraf@gmail.com');const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+function addP(){const t=document.getElementById('nT').value.trim(),d=document.getElementById('nD').value.trim(),l=document.getElementById('nL').value.trim()||'#contact';if(!t||!d)return alert('Fill title & description');projs.unshift({t,d,l});rP();document.getElementById('addM').classList.remove('show')}
+</script>
+</body>
+</html>
