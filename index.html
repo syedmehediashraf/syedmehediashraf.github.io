@@ -74,7 +74,6 @@ section{padding:68px 0}
 <li><a href="#education">Education</a></li><li><a href="#certifications">Certifications</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li>
 </ul>
 <div class="btns">
-<button onclick="document.getElementById('addM').classList.add('show')" class="btn btn-d" style="padding:7px 14px;font-size:13px">+ Add Project</button>
 <a href="#contact" class="btn btn-b" style="padding:7px 16px">Hire Me</a>
 </div>
 </div></nav>
@@ -164,7 +163,7 @@ section{padding:68px 0}
 </section>
 </div>
 
-<footer style="text-align:center;padding:26px;border-top:1px solid rgba(255,255,255,.08);color:#94a3b8;font-size:14px">2026 Syed Mehedi Ashraf. All Rights Reserved.</footer>
+<footer style="text-align:center;padding:26px;border-top:1px solid rgba(255,255,255,.08);color:#94a3b8;font-size:14px"><span id="secretTrigger" style="cursor:pointer">2026</span> Syed Mehedi Ashraf. All Rights Reserved.</footer>
 
 <div class="modal" id="addM"><div class="mcard">
 <h3 style="color:#38bdf8;margin-bottom:12px">Add New Project</h3>
@@ -194,7 +193,27 @@ let projs=[
 function rP(){const g=document.getElementById('pGrid');g.innerHTML='';projs.forEach(p=>{g.innerHTML+=`<div class="card"><h3 style="margin-bottom:8px">${p.t}</h3><p style="color:#94a3b8;font-size:14.5px;margin-bottom:14px">${p.d}</p><a href="${p.l}" style="color:#38bdf8;text-decoration:none;font-weight:600;font-size:14px">View Details -></a></div>`})}
 rP();
 function cpMail(){if(navigator.clipboard)navigator.clipboard.writeText('syedmehediashraf@gmail.com');const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
-function addP(){const t=document.getElementById('nT').value.trim(),d=document.getElementById('nD').value.trim(),l=document.getElementById('nL').value.trim()||'#contact';if(!t||!d)return alert('Fill title & description');projs.unshift({t,d,l});rP();document.getElementById('addM').classList.remove('show')}
+let staps = 0;
+document.getElementById('secretTrigger').addEventListener('click', () => {
+  staps++;
+  if (staps === 3) { document.getElementById('addM').classList.add('show'); staps = 0; }
+  setTimeout(() => staps = 0, 800);
+});
+
+function addP() {
+  const t = document.getElementById('nT').value.trim();
+  const d = document.getElementById('nD').value.trim();
+  const l = document.getElementById('nL').value.trim() || '#contact';
+  if (!t || !d) return alert('Fill title & description');
+
+  projs.unshift({ t, d, l });
+  rP();
+  document.getElementById('addM').classList.remove('show');
+
+  const codeSnippet = `{t:${JSON.stringify(t)},d:${JSON.stringify(d)},l:${JSON.stringify(l)}},`;
+  if (navigator.clipboard) navigator.clipboard.writeText(codeSnippet);
+  alert('Project added to preview! Code copied to clipboard — paste it inside "let projs = [" on GitHub to save permanently.');
+}
 </script>
 </body>
 </html>
