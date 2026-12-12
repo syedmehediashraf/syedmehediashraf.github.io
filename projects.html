@@ -34,5 +34,7 @@ document.querySelectorAll('.fbtn').forEach(function(b){b.addEventListener('click
 var startCat=new URLSearchParams(location.search).get('cat');
 if(startCat&&catInfo[startCat]){document.querySelector('.fbtn[data-filter="'+startCat+'"]').click()}
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="fx3d.js"></script>
 </body>
 </html>

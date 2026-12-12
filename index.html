@@ -234,5 +234,7 @@ navLinks.forEach(a=>a.addEventListener('click',()=>setActive(a.hash.slice(1))));
 const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setActive(e.target.id)})},{rootMargin:'-35% 0px -55% 0px'});
 navLinks.forEach(a=>{const s=document.querySelector(a.hash);if(s)spy.observe(s)});
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="fx3d.js"></script>
 </body>
 </html>
