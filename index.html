@@ -69,9 +69,10 @@ section{padding:68px 0}
 <div class="toast" id="toast">Email copied: syedmehediashraf@gmail.com</div>
 
 <nav><div class="nav-w">
+<a href="index.html" style="color:#f8fafc;text-decoration:none;font-family:Outfit,sans-serif;font-weight:800;font-size:17px">SYED MEHEDI <span style="color:#38bdf8">ASHRAF</span></a>
 <ul class="menu">
 <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li>
-<li><a href="#education">Education</a></li><li><a href="#certifications">Certifications</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li>
+<li><a href="#education">Education</a></li><li><a href="#certifications">Certifications</a></li><li><a href="projects.html">Projects</a></li><li><a href="#contact">Contact</a></li>
 </ul>
 <div class="btns">
 <a href="#contact" class="btn btn-b" style="padding:7px 16px">Hire Me</a>
@@ -85,7 +86,7 @@ section{padding:68px 0}
 <h1>Hi, I'm <br><span>SYED MEHEDI ASHRAF</span></h1>
 <p>Multi-Skilled Freelancer specializing in <strong>AI Automation Workflows</strong>, <strong>Faceless AI Video Production</strong>, and <strong>Data Support & Analytics</strong>. Helping businesses keep data clean and scale faster.</p>
 <div class="btns">
-<a href="#projects" class="btn btn-b">Explore My Work</a>
+<a href="projects.html" class="btn btn-b">Explore My Work</a>
 <a href="https://www.linkedin.com/in/syed-mehedi-ashraf" target="_blank" rel="noopener noreferrer" class="btn btn-d">LinkedIn Profile</a>
 <a href="mailto:syedmehediashraf@gmail.com" onclick="cpMail()" class="btn btn-d">Email Me</a>
 </div>
@@ -163,7 +164,7 @@ section{padding:68px 0}
 </section>
 </div>
 
-<footer style="text-align:center;padding:26px;border-top:1px solid rgba(255,255,255,.08);color:#94a3b8;font-size:14px"><span id="secretTrigger" style="cursor:pointer">2026</span> Syed Mehedi Ashraf. All Rights Reserved.</footer>
+<footer style="text-align:center;padding:26px;border-top:1px solid rgba(255,255,255,.08);color:#94a3b8;font-size:14px"><span id="secretTrigger" style="cursor:pointer">© 2026</span> Syed Mehedi Ashraf. All Rights Reserved.</footer>
 
 <div class="modal" id="addM"><div class="mcard">
 <h3 style="color:#38bdf8;margin-bottom:12px">Add New Project</h3>
@@ -186,9 +187,11 @@ const cb=document.getElementById('cList');
 certs.forEach(c=>{cb.innerHTML+=`<div class="crow"><div><div style="font-weight:600">${c.t}</div><div style="color:#94a3b8;font-size:13px">${c.d}</div></div><a href="${c.f}" target="_blank" class="cbtn">View Certificate</a></div>`});
 
 let projs=[
-{t:"AI Automation Workflows",d:"Built automated workflows using n8n and Make to streamline repetitive business processes, reducing manual effort by 60-80%.",l:"#contact"},
-{t:"Faceless AI Video Production",d:"Created faceless YouTube Shorts channels with AI voiceovers, dynamic subtitles, and cinematic stock footage for global clients.",l:"#contact"},
-{t:"Data Support & Analytics",d:"Organized, tracked, and prepared customer data reports using spreadsheets, SQL, and Power BI for business intelligence.",l:"#contact"}
+{t:"Restaurant QR Ordering System",d:"Table QR menu ordering with spice, ingredient and allergy choices, live kitchen orders, waiter call, auto bill and digital receipt.",l:"project-restaurant-qr.html"},
+{t:"Dental Clinic AI Booking Automation",d:"WhatsApp AI receptionist that collects booking details, checks slots and reminds patients. Staff confirms every booking.",l:"project-dental-booking.html"},
+{t:"Gym Member Automation",d:"Member intake, expiry and payment reminders, and a daily owner report so no member or payment is lost.",l:"project-gym-automation.html"},
+{t:"Client Dashboard + License System",d:"One dashboard per client with their whole business in one place, plus a payment license switch for monthly service control.",l:"project-client-dashboard.html"},
+{t:"60-Second Lead Response",d:"Instant personalized reply to new leads, hot-lead alert to the owner, and every lead logged automatically.",l:"project-lead-response.html"}
 ];
 function rP(){const g=document.getElementById('pGrid');g.innerHTML='';projs.forEach(p=>{g.innerHTML+=`<div class="card"><h3 style="margin-bottom:8px">${p.t}</h3><p style="color:#94a3b8;font-size:14.5px;margin-bottom:14px">${p.d}</p><a href="${p.l}" style="color:#38bdf8;text-decoration:none;font-weight:600;font-size:14px">View Details -></a></div>`})}
 rP();
