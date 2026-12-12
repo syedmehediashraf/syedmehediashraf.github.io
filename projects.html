@@ -31,6 +31,8 @@ document.querySelectorAll('.fbtn').forEach(function(b){b.addEventListener('click
  document.getElementById('catTitle').textContent=catInfo[f][0];
  document.getElementById('catSub').textContent=catInfo[f][1];
 })});
+var startCat=new URLSearchParams(location.search).get('cat');
+if(startCat&&catInfo[startCat]){document.querySelector('.fbtn[data-filter="'+startCat+'"]').click()}
 </script>
 </body>
 </html>

@@ -187,13 +187,11 @@ const cb=document.getElementById('cList');
 certs.forEach(c=>{cb.innerHTML+=`<div class="crow"><div><div style="font-weight:600">${c.t}</div><div style="color:#94a3b8;font-size:13px">${c.d}</div></div><a href="${c.f}" target="_blank" class="cbtn">View Certificate</a></div>`});
 
 let projs=[
-{t:"Restaurant QR Ordering System",d:"Table QR menu ordering with spice, ingredient and allergy choices, live kitchen orders, waiter call, auto bill and digital receipt.",l:"project-restaurant-qr.html"},
-{t:"Dental Clinic AI Booking Automation",d:"WhatsApp AI receptionist that collects booking details, checks slots and reminds patients. Staff confirms every booking.",l:"project-dental-booking.html"},
-{t:"Gym Member Automation",d:"Member intake, expiry and payment reminders, and a daily owner report so no member or payment is lost.",l:"project-gym-automation.html"},
-{t:"Client Dashboard + License System",d:"One dashboard per client with their whole business in one place, plus a payment license switch for monthly service control.",l:"project-client-dashboard.html"},
-{t:"60-Second Lead Response",d:"Instant personalized reply to new leads, hot-lead alert to the owner, and every lead logged automatically.",l:"project-lead-response.html"}
+{t:"AI Automation Workflows",d:"Built automated workflows using n8n and Make to streamline repetitive business processes, reducing manual effort by 60-80%.",l:"projects.html?cat=ai-automation"},
+{t:"Faceless AI Video Production",d:"Created faceless YouTube Shorts channels with AI voiceovers, dynamic subtitles, and cinematic stock footage for global clients.",l:"projects.html?cat=ai-video"},
+{t:"Data Support & Analytics",d:"Organized, tracked, and prepared customer data reports using spreadsheets, SQL, and Power BI for business intelligence.",l:"projects.html?cat=data"}
 ];
-function rP(){const g=document.getElementById('pGrid');g.innerHTML='';projs.forEach(p=>{g.innerHTML+=`<div class="card"><h3 style="margin-bottom:8px">${p.t}</h3><p style="color:#94a3b8;font-size:14.5px;margin-bottom:14px">${p.d}</p><a href="${p.l}" style="color:#38bdf8;text-decoration:none;font-weight:600;font-size:14px">View Details -></a></div>`})}
+function rP(){const g=document.getElementById('pGrid');g.innerHTML='';projs.forEach(p=>{g.innerHTML+=`<div class="card" onclick="location.href=\'${p.l}\'" style="cursor:pointer"><h3 style="margin-bottom:8px">${p.t}</h3><p style="color:#94a3b8;font-size:14.5px;margin-bottom:14px">${p.d}</p><a href="${p.l}" style="color:#38bdf8;text-decoration:none;font-weight:600;font-size:14px">View Details -></a></div>`})}
 rP();
 function cpMail(){if(navigator.clipboard)navigator.clipboard.writeText('syedmehediashraf@gmail.com');const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
 let staps = 0;
