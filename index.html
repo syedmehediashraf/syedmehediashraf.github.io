@@ -7,15 +7,23 @@
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
 body{background:#050811;color:#f8fafc;font-family:'Plus Jakarta Sans',sans-serif;line-height:1.6}
 h1,h2,h3,h4{font-family:'Outfit',sans-serif}
 .bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 15% 15%,rgba(56,189,248,.15),transparent 40%),radial-gradient(circle at 85% 75%,rgba(129,140,248,.15),transparent 45%)}
-nav{position:sticky;top:0;z-index:50;background:rgba(5,8,17,.9);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
-.nav-w{max-width:1120px;margin:auto;padding:15px 24px;display:flex;justify-content:space-between;align-items:center}
-.menu{display:flex;gap:20px;list-style:none}
-.menu a{color:#94a3b8;text-decoration:none;font-size:14px;font-weight:500}
-.menu a:hover{color:#38bdf8}
+nav{position:sticky;top:0;z-index:50;background:rgba(5,8,17,.72);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.08);transition:background .3s,box-shadow .3s}
+nav.scrolled{background:rgba(5,8,17,.92);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.nav-w{max-width:1120px;margin:auto;padding:13px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{color:#f8fafc;text-decoration:none;font-family:'Outfit',sans-serif;font-weight:800;font-size:17px;letter-spacing:.3px;white-space:nowrap;transition:opacity .25s}
+.brand:hover{opacity:.85}
+.brand span{color:#38bdf8}
+.menu{display:flex;gap:4px;list-style:none}
+.menu a{position:relative;display:inline-flex;align-items:center;min-height:40px;padding:8px 12px;border-radius:999px;color:#94a3b8;text-decoration:none;font-size:14px;font-weight:500;transition:color .25s,background .25s}
+.menu a::after{content:"";position:absolute;left:12px;right:12px;bottom:5px;height:2px;border-radius:2px;background:linear-gradient(90deg,#38bdf8,#818cf8);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.menu a:hover{color:#e0f2fe;background:rgba(56,189,248,.1)}
+.menu a:hover::after,.menu a.active::after{transform:scaleX(1)}
+.menu a.active{color:#38bdf8;background:rgba(56,189,248,.12)}
+.menu a:focus-visible,.brand:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
 .wrap{max-width:1120px;margin:auto;padding:0 24px}
 section{padding:68px 0}
 .hero{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:36px;min-height:82vh}
@@ -61,7 +69,8 @@ section{padding:68px 0}
 .modal.show{display:flex}
 .mcard{background:#0f172a;border:1px solid #38bdf8;border-radius:16px;padding:24px;width:100%;max-width:420px}
 .inp{width:100%;padding:11px;border-radius:8px;margin-bottom:12px;background:#050811;border:1px solid rgba(255,255,255,.15);color:#fff}
-@media(max-width:820px){.hero,.g2{grid-template-columns:1fr}.hero{text-align:center}.btns{justify-content:center}.menu{display:none}}
+@media(max-width:820px){html{scroll-padding-top:132px}.hero,.g2{grid-template-columns:1fr}.hero{text-align:center}.btns{justify-content:center}.nav-w{flex-wrap:wrap;padding:12px 16px 8px}.brand{font-size:15px}.menu{order:3;width:100%;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;-webkit-overflow-scrolling:touch}.menu::-webkit-scrollbar{display:none}.menu li{flex:0 0 auto}.menu a{min-height:44px;padding:10px 13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav,.menu a,.menu a::after,.brand{transition:none}}
 </style>
 </head>
 <body>
@@ -69,10 +78,10 @@ section{padding:68px 0}
 <div class="toast" id="toast">Email copied: syedmehediashraf@gmail.com</div>
 
 <nav><div class="nav-w">
-<a href="index.html" style="color:#f8fafc;text-decoration:none;font-family:Outfit,sans-serif;font-weight:800;font-size:17px">SYED MEHEDI <span style="color:#38bdf8">ASHRAF</span></a>
+<a href="index.html" class="brand">SYED MEHEDI <span>ASHRAF</span></a>
 <ul class="menu">
 <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li>
-<li><a href="#education">Education</a></li><li><a href="#certifications">Certifications</a></li><li><a href="projects.html">Projects</a></li><li><a href="#contact">Contact</a></li>
+<li><a href="#education">Education</a></li><li><a href="#certifications">Certifications</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li>
 </ul>
 <div class="btns">
 <a href="#contact" class="btn btn-b" style="padding:7px 16px">Hire Me</a>
@@ -215,6 +224,15 @@ function addP() {
   if (navigator.clipboard) navigator.clipboard.writeText(codeSnippet);
   alert('Project added to preview! Code copied to clipboard — paste it inside "let projs = [" on GitHub to save permanently.');
 }
+
+// Nav: glass shadow on scroll + active section highlight
+const navEl=document.querySelector('nav');
+addEventListener('scroll',()=>navEl.classList.toggle('scrolled',scrollY>8),{passive:true});
+const navLinks=[...document.querySelectorAll('.menu a[href^="#"]')];
+function setActive(id){navLinks.forEach(a=>a.classList.toggle('active',a.hash==='#'+id))}
+navLinks.forEach(a=>a.addEventListener('click',()=>setActive(a.hash.slice(1))));
+const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setActive(e.target.id)})},{rootMargin:'-35% 0px -55% 0px'});
+navLinks.forEach(a=>{const s=document.querySelector(a.hash);if(s)spy.observe(s)});
 </script>
 </body>
 </html>
