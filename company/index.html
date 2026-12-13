@@ -3,171 +3,173 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASH Creations — Smart Systems for Restaurants & Businesses</title>
-<meta name="description" content="ASH Creations builds QR ordering for restaurants, clinic booking systems and call-answering systems that save time and stop lost sales.">
+<title>ASH Creations — Business Automation Systems</title>
+<meta name="description" content="ASH Creations builds automation systems that solve business problems: booking, ordering, customer follow-up, reminders, lead response, dashboards and custom automation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Hind+Siliguri:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;background:#070b18;color:#eef2ff;overflow-x:hidden}
-#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
-.wrap{position:relative;z-index:1;max-width:1080px;margin:auto;padding:0 20px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
-.logo{display:flex;gap:10px;align-items:center;font-weight:800;font-size:20px}
-.logo svg{width:38px;height:38px}
-.cta{background:#25d366;color:#04150a;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none;display:inline-block;box-shadow:0 10px 30px #25d36655;transition:transform .2s}
-.cta:hover{transform:translateY(-3px)}
-.cta2{background:#1b2a52;color:#fff;border:1px solid #35509c}
-.hero{padding:70px 0 50px;text-align:center;perspective:900px}
-.hero h1{font-size:clamp(34px,7vw,64px);line-height:1.08;text-shadow:0 4px 0 #12245c,0 14px 40px #0009}
-.hero h1 span{color:#5eead4}
-.hero p{max-width:640px;margin:20px auto 28px;color:#b9c6ee;font-size:18px}
-.badge{display:inline-block;background:#13224d;border:1px solid #2c4a9e;padding:7px 16px;border-radius:999px;font-size:13px;font-weight:600;animation:float 4s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-8px)}}
-section{padding:46px 0}
-h2{font-size:clamp(26px,5vw,40px);margin-bottom:8px}
-.sub{color:#a9baf0;margin-bottom:26px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;perspective:1000px}
-.card{background:linear-gradient(160deg,#101c3f,#0b1330);border:1px solid #243a78;border-radius:20px;padding:26px;transform-style:preserve-3d;transition:transform .25s;position:relative;overflow:hidden}
-.card:before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),#5eead42e,transparent 60%);opacity:0;transition:opacity .25s}
-.card:hover:before{opacity:1}
-.card h3{transform:translateZ(34px);font-size:21px;margin-bottom:10px}
-.card p,.card li{transform:translateZ(20px);color:#b9c6ee}
-.card ul{padding-left:18px;margin-top:10px;line-height:1.7}
-.tag{display:inline-block;transform:translateZ(44px);background:#5eead422;color:#5eead4;border:1px solid #5eead466;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:14px}
-.bn{font-family:"Hind Siliguri",sans-serif}
-.price{font-size:34px;font-weight:800;transform:translateZ(38px);margin:12px 0 2px}
-.price small{font-size:14px;color:#a9baf0;font-weight:600}
-.hot{border-color:#5eead4;box-shadow:0 18px 50px #5eead433}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.num{font-size:44px;font-weight:800;color:#5eead4;transform:translateZ(40px)}
-details{background:#0d1736;border:1px solid #243a78;border-radius:16px;padding:18px 22px;margin-bottom:12px}
-summary{font-weight:700;cursor:pointer}
-details p{color:#b9c6ee;margin-top:10px;line-height:1.6}
-.reveal{opacity:0;transform:rotateX(14deg) translateY(36px);transition:opacity .7s,transform .7s}
-.reveal.on{opacity:1;transform:none}
-.final{text-align:center;background:linear-gradient(160deg,#10204d,#0a2e2a);border:1px solid #2c6e63;border-radius:26px;padding:46px 24px}
-footer{padding:34px 0 90px;text-align:center;color:#7d90c9;font-size:14px}
-.float-wa{position:fixed;right:18px;bottom:18px;z-index:5}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+:root{--navy:#0b2a4a;--teal:#0e7c86;--teal-dark:#0a5f67;--ink:#17242f;--muted:#4d5f6b;--line:#dfe7ec;--bg:#fbfcfd;--soft:#f2f7f8;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+.bn{font-family:"Hind Siliguri",Inter,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(251,252,253,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);font-size:19px;text-decoration:none}
+.nav-links{display:flex;gap:22px;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
+.nav-links a:hover{color:var(--navy)}
+.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;transition:background .2s,transform .2s}
+.btn:hover{background:var(--teal-dark);transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.hero{padding:76px 0 64px;background:linear-gradient(180deg,#eaf3f4 0%,var(--bg) 100%)}
+.eyebrow{color:var(--teal-dark);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;margin-bottom:14px}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.12;color:var(--navy);font-weight:800;max-width:800px}
+h1 .accent{color:var(--teal)}
+.lead{margin-top:18px;font-size:clamp(16px,2.4vw,19px);color:var(--muted);max-width:680px}
+.hero-cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{margin-top:16px;color:var(--muted);font-size:14px}
+section{padding:68px 0}
+section.alt{background:var(--soft)}
+h2{font-size:clamp(26px,4vw,36px);color:var(--navy);font-weight:800;line-height:1.2}
+.sub{color:var(--muted);margin-top:10px;max-width:700px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:38px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(11,42,74,.09)}
+.card h3{color:var(--navy);font-size:18px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.icon{width:46px;height:46px;border-radius:12px;background:#e0eff0;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:22px}
+.tag{display:inline-block;background:#e0eff0;color:var(--teal-dark);font-weight:700;font-size:12px;padding:3px 11px;border-radius:999px;margin-bottom:12px}
+.tag.soon{background:#edf1f3;color:var(--muted)}
+.price{font-size:27px;font-weight:800;color:var(--navy);margin:10px 0 2px}
+.price small{font-size:14px;color:var(--muted);font-weight:600}
+.card ul{list-style:none;margin-top:14px}
+.card ul li{color:var(--muted);font-size:15px;padding-left:23px;position:relative;margin-bottom:7px}
+.card ul li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:800}
+.custom{margin-top:20px;background:var(--navy);border-radius:var(--radius);padding:36px;color:#fff;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.custom h3{font-size:24px;margin-bottom:6px}
+.custom p{color:#c9d8e4;max-width:580px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:38px}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.step .num{width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.step h3{color:var(--navy);margin-bottom:6px}
+.step p{color:var(--muted);font-size:15px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-top:12px}
+summary{font-weight:700;color:var(--navy);cursor:pointer}
+details p{color:var(--muted);margin-top:8px;font-size:15px}
+.cta{text-align:center;padding:76px 0}
+.cta p{color:var(--muted);margin:12px auto 26px;max-width:560px;font-size:17px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:640px){.nav-links a:not(.btn){display:none}section{padding:50px 0}.hero{padding:50px 0 46px}.custom{padding:26px}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<canvas id="bg"></canvas>
-<div class="wrap">
-<nav>
-<div class="logo"><svg viewBox="0 0 100 100"><circle cx="28" cy="28" r="10" fill="#5eead4"/><circle cx="72" cy="28" r="10" fill="#60a5fa"/><circle cx="50" cy="74" r="10" fill="#fbbf24"/><path d="M34 36 L46 64 M66 36 L54 64 M38 28 H62" stroke="#35509c" stroke-width="7" stroke-linecap="round"/></svg>ASH Creations</div>
-<a class="cta" href="https://wa.me/8801918151918?text=Hello%2C%20I%20want%20a%20free%20demo">Free Demo</a>
-</nav>
+<header><div class="wrap nav">
+<a class="logo" href="#"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><circle cx="14" cy="24" r="6" fill="#0b2a4a"/><circle cx="36" cy="12" r="5" fill="#0e7c86"/><circle cx="36" cy="36" r="5" fill="#0e7c86"/><path d="M19 21 L31 14 M19 27 L31 34" stroke="#0b2a4a" stroke-width="3" stroke-linecap="round"/></svg>ASH Creations</a>
+<nav class="nav-links">
+<a href="#services">Services</a><a href="#built">Built systems</a><a href="#packages">Packages</a><a href="#faq">FAQ</a>
+<a class="btn" href="https://wa.me/8801918151918?text=Hello%20ASH%20Creations%2C%20I%20want%20to%20discuss%20an%20automation%20system%20for%20my%20business.">WhatsApp us</a>
+</nav></div></header>
 
-<header class="hero">
-<span class="badge">Built in Bangladesh · Serving local &amp; foreign businesses</span>
-<h1>Your business runs.<br><span>Even when you are busy.</span></h1>
-<p>QR ordering for restaurants, booking systems for clinics, and call answering that never misses a customer. One simple dashboard. Full setup done for you.</p>
-<a class="cta" href="https://wa.me/8801918151918?text=Hello%2C%20I%20want%20a%20free%20demo">Chat on WhatsApp</a>
-<a class="cta cta2" href="#packages">See Restaurant Packages</a>
-</header>
-
-<section class="reveal">
-<h2>What we build</h2>
-<p class="sub">Pick your business. We set up everything.</p>
-<div class="grid">
-<div class="card tilt"><span class="tag">RESTAURANTS</span><h3>QR Table Ordering</h3><p>Guests scan the table QR, see the menu, choose spice level and ingredients, and order. Kitchen sees live orders. No wrong orders, no waiting for a waiter.</p><ul><li>Menu with photos and prices</li><li>Waiter call button</li><li>Bill and digital receipt</li><li>Works on any phone</li></ul></div>
-<div class="card tilt"><span class="tag">DENTAL CLINICS</span><h3>Clinic Booking System</h3><p>Patients message or call, your team confirms from one dashboard. Doctor slots stay clear, reminders go out on time, no double booking.</p><ul><li>Doctor-wise free slots</li><li>Staff confirms every booking</li><li>Patient history in one place</li></ul><p style="margin-top:12px"><a href="https://wa.me/8801918151918?text=I%20want%20to%20see%20the%20dental%20demo" style="color:#5eead4;font-weight:700">See the demo →</a></p></div>
-<div class="card tilt"><span class="tag">GYMS</span><h3>Gym Member System</h3><p>Membership, payments and expiry reminders in one dashboard, so no member is forgotten.</p><p style="margin-top:12px"><b style="color:#fbbf24">Coming soon</b></p></div>
-<div class="card tilt"><span class="tag">FOR US BUSINESSES</span><h3>CallRescue AI</h3><p>Missed and after-hours calls answered, jobs booked, confirmations sent. You see exactly how much revenue was rescued.</p><ul><li>Founding offer: $750 setup</li><li>Then $397/month</li></ul></div>
-<div class="card tilt"><span class="tag">FOR FOREIGN SMBs</span><h3>60-Second Lead Response</h3><p>A new lead gets a personal reply within 60 seconds, day or night, before your competitor answers.</p><p style="margin-top:12px"><a href="https://wa.me/8801918151918?text=I%20want%2060-Second%20Lead%20Response" style="color:#5eead4;font-weight:700">Ask for details →</a></p></div>
+<div class="hero"><div class="wrap">
+<p class="eyebrow">Business automation, built for you</p>
+<h1>We build automation systems that <span class="accent">solve business problems.</span></h1>
+<p class="lead">Missed bookings, slow replies, lost orders, manual registers — tell us the problem. We build the system that fixes it, set it up for your business, and support it every month.</p>
+<div class="hero-cta">
+<a class="btn" href="https://wa.me/8801918151918?text=Hello%20ASH%20Creations%2C%20I%20want%20to%20discuss%20an%20automation%20system%20for%20my%20business.">Tell us your problem</a>
+<a class="btn ghost" href="#built">See what we have built</a>
 </div>
-</section>
+<p class="hero-note">Free demo before you decide. No technical knowledge needed from your side.</p>
+</div></div>
 
-<section class="reveal" id="packages">
-<h2>Restaurant packages</h2>
-<p class="sub">One-time setup + monthly support. Founding offer: first 5 restaurants get <b style="color:#5eead4">25% off setup</b>.</p>
+<section id="services"><div class="wrap">
+<h2>What we can automate for you</h2>
+<p class="sub">Any business, any process. These are the kinds of systems we build most — if your problem is different, we build custom.</p>
 <div class="grid">
-<div class="card tilt"><span class="tag bn">হালকা খাবার</span><div class="price">৳7,999 <small>setup</small></div><p>Then ৳1,499/month</p><ul><li>QR menu and table ordering</li><li>Kitchen live orders</li><li>Waiter call and bill</li></ul></div>
-<div class="card tilt hot"><span class="tag bn">পেট ভরা · Most popular</span><div class="price">৳11,999 <small>setup</small></div><p>Then ৳2,999/month</p><ul><li>Everything in <span class="bn">হালকা খাবার</span></li><li>Customer list and visit history</li><li>Offers and reports</li><li>Digital receipt download</li></ul></div>
-<div class="card tilt"><span class="tag bn">বিয়ের ভোজ</span><div class="price">৳19,999 <small>setup</small></div><p>Then ৳4,999/month</p><ul><li>Everything in <span class="bn">পেট ভরা</span></li><li>Advanced customer messaging</li><li>Priority support</li></ul><p style="margin-top:10px"><b style="color:#fbbf24">Coming soon</b></p></div>
+<div class="card reveal"><div class="icon">📅</div><h3>Booking &amp; appointments</h3><p>Customers book by phone or message, staff confirm, slots stay organised. No double booking, no lost appointments.</p></div>
+<div class="card reveal"><div class="icon">🛎️</div><h3>Ordering systems</h3><p>Table QR menus, live kitchen orders, waiter calls and digital bills — faster service, fewer wrong orders.</p></div>
+<div class="card reveal"><div class="icon">💬</div><h3>Customer chat &amp; follow-up</h3><p>WhatsApp and Messenger replies handled in one inbox, with follow-ups so interested customers never go cold.</p></div>
+<div class="card reveal"><div class="icon">⏰</div><h3>Reminders</h3><p>Appointment, payment and renewal reminders sent automatically. Fewer no-shows, fewer late payments.</p></div>
+<div class="card reveal"><div class="icon">⚡</div><h3>Lead response</h3><p>New enquiries answered within a minute, day or night, before your competitor replies first.</p></div>
+<div class="card reveal"><div class="icon">📊</div><h3>Dashboards &amp; reports</h3><p>Sales, bookings and customers in one clear dashboard. See your whole business from your phone.</p></div>
 </div>
-</section>
+<div class="custom reveal">
+<div><h3>Don't see your problem here?</h3><p>That is exactly what we do. Describe how your business works today and where it hurts — we design and build a custom automation around it.</p></div>
+<a class="btn" href="https://wa.me/8801918151918?text=Hello%20ASH%20Creations%2C%20I%20have%20a%20business%20problem%20I%20want%20to%20automate.">Ask for custom automation</a>
+</div>
+</div></section>
 
-<section class="reveal">
+<section id="built" class="alt"><div class="wrap">
+<h2>Systems we have already built</h2>
+<p class="sub">Proof, not promises. These systems are ready to demo — and every one of them can be adapted to your business.</p>
+<div class="grid">
+<div class="card reveal"><span class="tag">Ready to demo</span><h3>Restaurant QR Ordering</h3><p>Customers scan the table QR, order from their phone with spice and ingredient choices, kitchen sees live orders, bill and digital receipt included.</p></div>
+<div class="card reveal"><span class="tag">Ready to demo</span><h3>Dental Clinic Booking</h3><p>Patients message or call, free doctor slots are checked, staff confirm every booking, reminders reduce no-shows. Owner dashboard included.</p></div>
+<div class="card reveal"><span class="tag soon">Coming soon</span><h3>Gym Management</h3><p>Member records, expiry reminders and payment tracking in one dashboard, so renewals never slip through.</p></div>
+<div class="card reveal"><span class="tag">For US businesses</span><h3>CallRescue Voice Agent</h3><p>Missed and after-hours calls answered automatically, jobs booked, confirmations sent. Founding offer: $750 setup + $397/month.</p></div>
+<div class="card reveal"><span class="tag">For US businesses</span><h3>60-Second Lead Response</h3><p>Every new website enquiry gets a personalised reply within a minute, logged and followed up automatically.</p></div>
+<div class="card reveal"><span class="tag">Your idea here</span><h3>Custom Automation</h3><p>Your process, your problem, your system. Tell us what wastes your time every day and we will build the fix.</p></div>
+</div>
+</div></section>
+
+<section id="packages"><div class="wrap">
+<h2>Restaurant QR packages</h2>
+<p class="sub">Simple pricing, setup done for you, monthly support included. Founding offer: first 5 restaurants get 25% off setup.</p>
+<div class="grid">
+<div class="card reveal"><h3 class="bn">হালকা খাবার</h3><p class="price">৳7,999 <small>setup</small></p><p>then ৳1,499/month</p>
+<ul><li>Table QR menu &amp; ordering</li><li>Spice &amp; ingredient choices</li><li>Live kitchen orders</li><li>Waiter call &amp; digital bill</li></ul></div>
+<div class="card reveal"><h3 class="bn">পেট ভরা</h3><p class="price">৳11,999 <small>setup</small></p><p>then ৳2,999/month</p>
+<ul><li>Everything in <span class="bn">হালকা খাবার</span></li><li>Customer records &amp; visit history</li><li>Offers &amp; menu import</li><li>Downloadable digital receipts</li></ul></div>
+<div class="card reveal"><h3 class="bn">বিয়ের ভোজ</h3><p class="price">Coming soon</p><p>Our full package is in preparation.</p>
+<ul><li>Everything in <span class="bn">পেট ভরা</span></li><li>Advanced customer messaging</li><li>Online payment options</li></ul></div>
+</div>
+<p class="sub" style="margin-top:22px">Other systems are priced after a free demo, based on your business size. No hidden charges — setup and monthly cost are agreed before we start.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
 <h2>How it works</h2>
-<p class="sub">Three simple steps. You do not need any technical skill.</p>
 <div class="steps">
-<div class="card tilt"><div class="num">1</div><h3>Free demo</h3><p>See the system live on your own phone before you pay anything.</p></div>
-<div class="card tilt"><div class="num">2</div><h3>We set it up</h3><p>Your menu, tables and QR codes ready. We train your staff.</p></div>
-<div class="card tilt"><div class="num">3</div><h3>Monthly support</h3><p>Hosting, updates and help included in the monthly fee.</p></div>
+<div class="step reveal"><div class="num">1</div><h3>Tell us the problem</h3><p>Message us on WhatsApp. Explain what is slow, manual or losing you money.</p></div>
+<div class="step reveal"><div class="num">2</div><h3>See a free demo</h3><p>We show you the system working on your own phone before you pay anything.</p></div>
+<div class="step reveal"><div class="num">3</div><h3>We set it up</h3><p>We configure everything for your business and teach your staff how to use it.</p></div>
+<div class="step reveal"><div class="num">4</div><h3>Monthly support</h3><p>We keep it running, fix issues and improve it. You focus on your business.</p></div>
 </div>
-</section>
-
-<section class="reveal">
-<h2>Why ASH Creations</h2>
+<h2 style="margin-top:60px">Why businesses choose us</h2>
 <div class="grid">
-<div class="card tilt"><h3>Phone-first</h3><p>Your customers and staff use phones, so every screen is made for phones first. No computer needed.</p></div>
-<div class="card tilt"><h3>Done for you</h3><p>Setup, menu entry, QR printing guidance and staff training — handled by us.</p></div>
-<div class="card tilt"><h3>Honest pricing</h3><p>Fixed setup and monthly fees, written before work starts. No surprise charges.</p></div>
-<div class="card tilt"><h3>Your data stays yours</h3><p>Your customers, orders and history belong to your business, always.</p></div>
+<div class="card reveal"><h3>Built around your problem</h3><p>We do not force one fixed product. The system fits how your business already works.</p></div>
+<div class="card reveal"><h3>Phone-first, simple to use</h3><p>Your staff and customers use it from their phones. No computer, no technical skill needed.</p></div>
+<div class="card reveal"><h3>Demo before payment</h3><p>You see it working first. Setup starts only after you are convinced.</p></div>
+<div class="card reveal"><h3>Support that stays</h3><p>Monthly support means the system keeps running and keeps improving with your business.</p></div>
 </div>
-</section>
+</div></section>
 
-<section class="reveal">
-<h2>Questions</h2>
-<details><summary>Do my customers need an app?</summary><p>No. They scan the QR code with their phone camera and the menu opens in the browser.</p></details>
-<details><summary>Can fake orders come from outside?</summary><p>No. Each table has its own code, opened by your staff. Orders need that code.</p></details>
-<details><summary>What if I stop paying monthly?</summary><p>We warn you before the due date and give a grace period. Your data is never deleted, and service restarts when payment resumes.</p></details>
-<details><summary>How fast can we start?</summary><p>After the demo and advance, most restaurants go live within a few days, depending on menu size.</p></details>
-</section>
+<section id="faq"><div class="wrap">
+<h2>Common questions</h2>
+<details><summary>Do I need technical knowledge?</summary><p>No. We set everything up and teach your staff. If you can use WhatsApp, you can use our systems.</p></details>
+<details><summary>Can you automate something not listed here?</summary><p>Yes. Custom automation is our main work. Tell us the problem and we will tell you honestly if we can solve it.</p></details>
+<details><summary>What does it cost?</summary><p>Restaurant packages are listed above. Other systems depend on size and features — you get a clear setup and monthly price after the free demo, before any commitment.</p></details>
+<details><summary>What if I stop paying monthly?</summary><p>The system pauses after a grace period and your data is kept safe. Pay again and it restarts where you left off.</p></details>
+<details><summary>Do you work outside Bangladesh?</summary><p>Yes. We build lead response and call-answering systems for businesses in the US, UK, Canada and Australia.</p></details>
+</div></section>
 
-<section class="reveal">
-<div class="final">
-<h2>See it on your phone first.</h2>
-<p class="sub">Free demo. No payment, no pressure.</p>
-<a class="cta" href="https://wa.me/8801918151918?text=Hello%2C%20I%20want%20a%20free%20demo">Chat on WhatsApp</a>
-</div>
-</section>
+<div class="cta"><div class="wrap">
+<h2>What is costing your business time every day?</h2>
+<p>Tell us in one message. We will show you a free demo of how automation fixes it.</p>
+<a class="btn" href="https://wa.me/8801918151918?text=Hello%20ASH%20Creations%2C%20I%20want%20to%20discuss%20an%20automation%20system%20for%20my%20business.">Chat on WhatsApp</a>
+</div></div>
 
-<footer>© 2026 ASH Creations · Dhaka, Bangladesh<br>Smart systems for restaurants, clinics and growing businesses.</footer>
-</div>
-<a class="cta float-wa" href="https://wa.me/8801918151918?text=Hello%2C%20I%20want%20a%20free%20demo">WhatsApp</a>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<footer><div class="wrap foot">
+<span>© 2026 ASH Creations. Business automation systems.</span>
+<span>Booking · Ordering · Follow-up · Dashboards · Custom automation</span>
+</div></footer>
 <script>
-(function(){
-var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// scroll reveal
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('on')})},{threshold:.12});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
-// card tilt + glare
-if(!reduced)document.querySelectorAll('.tilt').forEach(function(c){
- c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
- c.style.transform='rotateY('+((x-.5)*14)+'deg) rotateX('+((.5-y)*12)+'deg) translateY(-4px)';
- c.style.setProperty('--mx',(x*100)+'%');c.style.setProperty('--my',(y*100)+'%')});
- c.addEventListener('pointerleave',function(){c.style.transform=''});
-});
-// three.js background
-if(reduced||!window.THREE)return;
-try{
-var cv=document.getElementById('bg'),ren=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
-ren.setPixelRatio(Math.min(devicePixelRatio,1.6));
-var sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,100);cam.position.z=16;
-var N=innerWidth<640?260:520,pos=new Float32Array(N*3);
-for(var i=0;i<N*3;i++)pos[i]=(Math.random()-.5)*36;
-var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
-var pts=new THREE.Points(g,new THREE.PointsMaterial({color:0x5eead4,size:.07,transparent:true,opacity:.75}));sc.add(pts);
-var shape=new THREE.Mesh(new THREE.IcosahedronGeometry(4.4,0),new THREE.MeshBasicMaterial({color:0x35509c,wireframe:true,transparent:true,opacity:.5}));
-shape.position.set(7.5,2.5,-3);sc.add(shape);
-var shape2=new THREE.Mesh(new THREE.TorusGeometry(2.6,.5,10,40),new THREE.MeshBasicMaterial({color:0x0f766e,wireframe:true,transparent:true,opacity:.35}));
-shape2.position.set(-8,-4,-4);sc.add(shape2);
-var mx=0,my=0;addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
-function size(){ren.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
-size();addEventListener('resize',size);
-var run=true;document.addEventListener('visibilitychange',function(){run=!document.hidden});
-(function loop(t){requestAnimationFrame(loop);if(!run)return;
- pts.rotation.y=t*.00003;shape.rotation.x=t*.00022;shape.rotation.y=t*.0003;
- shape2.rotation.x=t*.00018;shape2.rotation.y=t*.00024;
- cam.position.x=mx*2.2;cam.position.y=-my*1.6;cam.lookAt(0,0,0);ren.render(sc,cam)})(0);
-}catch(e){}
-})();
 </script>
 </body>
 </html>
