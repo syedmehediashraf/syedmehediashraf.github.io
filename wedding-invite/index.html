@@ -79,7 +79,7 @@ header>*{position:relative;z-index:2}
 body.locked .invite,body.locked #card{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 @media(prefers-reduced-motion:reduce){.petal{display:none}.reveal{opacity:1;transform:none}}
 </style></head><body>
-<header id="hero"><canvas id="gl"></canvas><h1>Premium <span class="gold">Digital Invitation</span></h1>
+<header id="hero"><canvas id="gl"></canvas><button id="langbtn" onclick="toggleLang()" style="position:absolute;top:16px;right:16px;z-index:5;background:rgba(0,0,0,.45);color:#f6d98a;border:1px solid #d9ab4e;border-radius:99px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;min-height:44px">বাংলা / EN</button><h1>Premium <span class="gold">Digital Invitation</span></h1>
 <p class="sub">বিয়ে, নিকাহ, হলুদ, রিসেপশন, জন্মদিন — <b>100 premium design</b>. নিজের মতো সাজান, ছবি বসান, download করে WhatsApp-এ পাঠান। Preview সম্পূর্ণ free.</p></header>
 <div class="bar"><div class="chips" id="chips"></div><input class="search" id="q" placeholder="Design search korun… (rose, emerald, nikah)"></div>
 <div class="grid" id="grid"></div>
@@ -143,21 +143,21 @@ if(DEMO_CODES.includes(v)||/^ASH-\d{4,}$/.test(v)){UNLOCKED=true;localStorage.se
 else $("lockmsg").textContent="❌ Code vul. Payment kore TrxID WhatsApp-e pathan, code paben.";
 applyLock();render()}
 function applyLock(){document.body.classList.toggle("locked",!UNLOCKED);
-$("dlbtn").textContent=UNLOCKED?"⬇ Download PNG":"🔒 Download PNG (Payment-er por unlock)";
-$("sharebtn").textContent=UNLOCKED?"🔗 Share Link Copy":"🔒 Share Link (Payment-er por unlock)"}
+$("dlbtn").textContent=UNLOCKED?"⬇ Download PNG":(typeof LANG!=="undefined"&&LANG==="en"?"🔒 Download PNG (unlock after payment)":"🔒 Download PNG (Payment-er por unlock)");
+$("sharebtn").textContent=UNLOCKED?"🔗 Share Link Copy":(typeof LANG!=="undefined"&&LANG==="en"?"🔒 Share Link (unlock after payment)":"🔒 Share Link (Payment-er por unlock)")} 
 function inviteHTML(){const d=DESIGNS[S.design-1],ac=S.accent||d.pal[3];
 const bg=`background:linear-gradient(165deg,${d.pal[1]},${d.pal[1]} 60%,${ac}45);color:${d.pal[2]};--ac:${ac}`;
 const wm=UNLOCKED?"":'<div class="wm"><span>PREVIEW</span></div>';
 const sec=(inner)=>`<div class="sec reveal" style="${bg}">${wm}<div class="frame"></div><div class="frame2"></div>${inner}</div>`;
-return `<h2>Scroll Invitation Preview</h2><p class="note">Guest link khulle emon scroll kore dekhbe — ek page card na, pura invitation website.</p>`
-+sec(`${ORN[d.motif]}<div class="kicker">${esc(S.kicker)}</div><div class="big" style="font-family:${FONTS[S.font??d.font]}">${esc(S.n1)} <span class="amp">&</span> ${esc(S.n2)}</div><div class="rule"></div><p>${esc(S.date)}\n${esc(S.venue)}</p><p style="margin-top:12px">↓ Scroll করুন</p>`)
-+sec(`<h3>The Couple</h3>${S.photo?`<img class="photo" src="${S.photo}" style="margin-top:16px">`:""}<div class="big" style="font-family:${FONTS[S.font??d.font]}">${esc(S.n1)} & ${esc(S.n2)}</div><p>${esc(S.msg)}</p>`)
-+sec(`<h3>Countdown</h3><div class="count" id="count"></div><p style="margin-top:14px">${esc(S.date)}</p>`)
-+sec(`<h3>Events</h3><div class="ev"><div><b>🌼 Holud</b><p>${esc(S.holud)}</p></div><div><b>💍 Nikah / Biye</b><p>${esc(S.nikah)}</p></div><div><b>🎉 Reception</b><p>${esc(S.reception)}</p></div></div>`)
-+sec(`<h3>Venue</h3><div class="big" style="font-family:'Playfair Display',serif;font-size:30px">${esc(S.venue)}</div><a class="btn gold-b" target="_blank" href="${esc(S.map)}">📍 Google Maps-e Dekhun</a>`)
-+sec(`<h3>Gallery</h3><div class="gal">${[0,1,2,3,4,5].map(i=>`<div>${S.photo&&i===0?`<img src="${S.photo}">`:"✦"}</div>`).join("")}</div><p style="margin-top:12px">Payment-er por nijer chobi gallery-te bosbe.</p>`)
-+sec(`<h3>RSVP</h3><p>Asben kina janiye din</p><label>Apnar naam</label><input id="r-name"><label>Koyjon asben?</label><select id="r-num"><option>1</option><option>2</option><option>3</option><option>4+</option></select><button class="btn gold-b" onclick="rsvp()">✅ RSVP Pathan (WhatsApp)</button>`)
-+sec(`${ORN[d.motif]}<div class="big" style="font-family:${FONTS[S.font??d.font]}">${esc(S.n1)} & ${esc(S.n2)}</div><p>Apnar doa o uposthiti kamona kori।\n— Poribarer pokkho theke</p><p style="margin-top:16px;opacity:.7">ASH Creations</p>`)}
+return `<h2>${L("Scroll Invitation Preview","স্ক্রল ইনভিটেশন প্রিভিউ")}</h2><p class="note">${L("Guests open the link and scroll — a full invitation website, not one card.","অতিথি লিংক খুলে স্ক্রল করে দেখবেন — এক পেজ কার্ড না, পুরো ইনভিটেশন ওয়েবসাইট।")}</p>`
++sec(`${ORN[d.motif]}<div class="kicker">${esc(S.kicker)}</div><div class="big" style="font-family:${FONTS[S.font??d.font]}">${esc(S.n1)} <span class="amp">&</span> ${esc(S.n2)}</div><div class="rule"></div><p>${esc(S.date)}\n${esc(S.venue)}</p><p style="margin-top:12px">${L("↓ Scroll","↓ স্ক্রল করুন")}</p>`)
++sec(`<h3>${L("The Couple","বর ও কনে")}</h3>${S.photo?`<img class="photo" src="${S.photo}" style="margin-top:16px">`:""}<div class="big" style="font-family:${FONTS[S.font??d.font]}">${esc(S.n1)} & ${esc(S.n2)}</div><p>${esc(S.msg)}</p>`)
++sec(`<h3>${L("Countdown","কাউন্টডাউন")}</h3><div class="count" id="count"></div><p style="margin-top:14px">${esc(S.date)}</p>`)
++sec(`<h3>${L("Events","অনুষ্ঠানসূচি")}</h3><div class="ev"><div><b>🌼 ${L("Holud","হলুদ")}</b><p>${esc(S.holud)}</p></div><div><b>💍 ${L("Nikah / Wedding","নিকাহ / বিয়ে")}</b><p>${esc(S.nikah)}</p></div><div><b>🎉 ${L("Reception","রিসেপশন")}</b><p>${esc(S.reception)}</p></div></div>`)
++sec(`<h3>${L("Venue","স্থান")}</h3><div class="big" style="font-family:'Playfair Display',serif;font-size:30px">${esc(S.venue)}</div><a class="btn gold-b" target="_blank" href="${esc(S.map)}">📍 ${L("View on Google Maps","Google Maps-এ দেখুন")}</a>`)
++sec(`<h3>${L("Gallery","গ্যালারি")}</h3><div class="gal">${[0,1,2,3,4,5].map(i=>`<div>${S.photo&&i===0?`<img src="${S.photo}">`:"✦"}</div>`).join("")}</div><p style="margin-top:12px">${L("Your photos go in the gallery after payment.","পেমেন্টের পর আপনার ছবি গ্যালারিতে বসবে।")}</p>`)
++sec(`<h3>RSVP</h3><p>${L("Please let us know if you are coming","আসবেন কিনা জানিয়ে দিন")}</p><label>${L("Your name","আপনার নাম")}</label><input id="r-name"><label>${L("How many guests?","কয়জন আসবেন?")}</label><select id="r-num"><option>1</option><option>2</option><option>3</option><option>4+</option></select><button class="btn gold-b" onclick="rsvp()">✅ ${L("Send RSVP (WhatsApp)","RSVP পাঠান (WhatsApp)")}</button>`)
++sec(`${ORN[d.motif]}<div class="big" style="font-family:${FONTS[S.font??d.font]}">${esc(S.n1)} & ${esc(S.n2)}</div><p>${L("We warmly invite you with your family.\n— With love, the family","আপনার দোয়া ও উপস্থিতি কামনা করি।\n— পরিবারের পক্ষ থেকে")}</p><p style="margin-top:16px;opacity:.7">ASH Creations</p>`)}
 function rsvp(){const n=$("r-name").value||"Guest",num=$("r-num").value;
 open("https://wa.me/8801918151918?text="+encodeURIComponent("RSVP: "+n+", "+num+" jon asbo. Invitation: "+S.n1+" & "+S.n2),"_blank")}
 function tick(){const el=$("count");if(!el)return;let ms=new Date(S.when)-new Date();if(ms<0)ms=0;
@@ -200,7 +200,30 @@ const a=document.createElement("a");a.download="invitation-"+d.id+".png";a.href=
 if(S.photo){const im=new Image();im.onload=()=>{x.save();x.beginPath();x.arc(540,185,82,0,7);x.clip();x.drawImage(im,458,103,164,164);x.restore();x.strokeStyle=ac;x.lineWidth=5;x.beginPath();x.arc(540,185,82,0,7);x.stroke();draw()};im.src=S.photo}else draw()}
 if(location.hash.length>10){try{Object.assign(S,JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1))))));
 ["kicker","n1","n2","date","venue","msg","when","holud","nikah","reception","map"].forEach(k=>{if($("f-"+k))$("f-"+k).value=S[k]});$("f-design").value=S.design}catch(e){}}
-chips();grid();applyLock();render();
+let LANG=localStorage.getItem("wi-lang")||"bn";
+function L(en,bn){return LANG==="en"?en:bn}
+const I18N=[
+["Premium Digital Invitation","প্রিমিয়াম ডিজিটাল ইনভিটেশন"],
+["নিজের মতো সাজান","Customize Yours"],["Design","ডিজাইন"],["উপরে লেখা","Top line"],["নাম ১","Name 1"],["নাম ২","Name 2"],
+["তারিখ ও সময়","Date & time"],["Venue / ঠিকানা","Venue / Address"],["বার্তা","Message"],["ছবি","Photo"],
+["Accent রঙ","Accent colour"],["Font style","Font style"],["Countdown date/time","কাউন্টডাউন তারিখ/সময়"],
+["Holud","হলুদ"],["Nikah / Biye","নিকাহ / বিয়ে"],["Reception","রিসেপশন"],["Map link (Google Maps)","ম্যাপ লিংক (Google Maps)"],
+["Package","প্যাকেজ"],["Classic","ক্লাসিক"],["Premium ⭐","প্রিমিয়াম ⭐"],["Royal","রয়্যাল"],
+["1 occasion, 100 design","১টি অনুষ্ঠান, ১০০ ডিজাইন"],["Download PNG + share link","Download PNG + share link"],
+["নিজে edit যেকোনো সময়","Edit anytime yourself"],["সব occasion এক link-এ","All occasions in one link"],
+["Scroll invitation: countdown + map + RSVP","স্ক্রল ইনভিটেশন: কাউন্টডাউন + ম্যাপ + RSVP"],
+["Priority help WhatsApp","WhatsApp-এ অগ্রাধিকার সাহায্য"],["Custom design আপনার থিমে","Custom design in your theme"],
+["আমরা বানিয়ে দেব","We make it for you"],["সব Premium সুবিধা","All Premium benefits"],
+["Unlock করুন","Unlock"],["Unlock code","আনলক কোড"]];
+function applyLang(){document.documentElement.lang=LANG;
+document.querySelectorAll("h1,h2,h3,p,button,label,li,footer,div.unlock b").forEach(el=>{
+ if(el.children.length&&el.tagName!=="H1")return;const t=el.textContent.trim();
+ for(const[en,bn]of I18N){if(LANG==="en"&&t===bn)el.textContent=en;if(LANG==="bn"&&t===en)el.textContent=bn}});
+$("q").placeholder=LANG==="en"?"Search designs… (rose, emerald, nikah)":"Design search korun… (rose, emerald, nikah)";
+document.querySelector("header .sub").innerHTML=LANG==="en"?"Wedding, Nikah, Holud, Reception, Birthday — <b>100 premium designs</b>. Customize, add your photo, download and send on WhatsApp. Preview is completely free.":"বিয়ে, নিকাহ, হলুদ, রিসেপশন, জন্মদিন — <b>100 premium design</b>. নিজের মতো সাজান, ছবি বসান, download করে WhatsApp-এ পাঠান। Preview সম্পূর্ণ free.";
+$("langbtn").textContent=LANG==="en"?"বাংলা":"EN / বাংলা";applyLock();render()}
+function toggleLang(){LANG=LANG==="en"?"bn":"en";localStorage.setItem("wi-lang",LANG);applyLang()}
+chips();grid();applyLock();render();applyLang();
 document.addEventListener("contextmenu",e=>{if(!UNLOCKED&&e.target.closest("#card,.invite"))e.preventDefault()});
 document.addEventListener("dragstart",e=>{if(!UNLOCKED)e.preventDefault()});
 </script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
