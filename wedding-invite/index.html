@@ -40,7 +40,7 @@ h1 .gold{background:linear-gradient(100deg,#8a6420,#f6d98a 40%,#b8862e 60%,#ffe9
 .panel{background:#171208;border:1px solid #3a2c16;border-radius:18px;padding:20px}
 .panel h2{font-family:'Playfair Display',serif;margin-bottom:14px}
 label{display:block;font-size:13px;opacity:.8;margin:12px 0 5px}
-input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #57431f;background:#0f0c08;color:#fff;font:inherit;font-size:16px}
+input,textarea,select{font-family:'Hind Siliguri','Noto Serif Bengali',sans-serif;width:100%;padding:12px;border-radius:10px;border:1px solid #57431f;background:#0f0c08;color:#fff;font:inherit;font-size:16px}
 .btn{display:block;width:100%;padding:15px;border:0;border-radius:12px;margin-top:14px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;min-height:52px;text-decoration:none;text-align:center}
 .gold-b{background:linear-gradient(100deg,#8a6420,#e9c46a,#b8862e);color:#171006}
 .ghost{background:transparent;border:1px solid #6b5226;color:#f3ead9}
@@ -117,7 +117,7 @@ const PAL=[["Ivory Gold","#fbf6ea","#3d2c12","#c9a227"],["Emerald Royal","#0c2b2
 const MOTIF=["Floral Corner","Arch Frame","Art Deco","Mandala","Minimal Line"];
 const ADJ=["Royal","Golden","Eternal","Blossom","Velvet","Crystal","Pearl","Regal","Serene","Amber","Ivory","Scarlet","Emerald","Celestial","Timeless","Opulent","Graceful","Majestic","Radiant","Classic"];
 const NOUN=["Garden","Palace","Bloom","Aura","Crown","Petal","Heritage","Noor","Alpona","Mehfil","Dawn","Glow","Charm","Legacy","Vows"];
-const FONTS=["'Playfair Display',serif","'Great Vibes',cursive","'Pinyon Script',cursive","'Marcellus',serif"];
+const FONTS=["'Playfair Display','Noto Serif Bengali',serif","'Great Vibes','Noto Serif Bengali',cursive","'Pinyon Script','Noto Serif Bengali',cursive","'Marcellus','Noto Serif Bengali',serif"];
 const DESIGNS=[];let idx=0;
 for(let p=0;p<25;p++)for(let m=0;m<4;m++){idx++;DESIGNS.push({id:idx,name:ADJ[(idx*7)%20]+" "+NOUN[(idx*11)%15],cat:CATS[(idx-1)%8],pal:PAL[p],motif:MOTIF[(p+m)%5],font:(p+m)%4});}
 const ORN={
