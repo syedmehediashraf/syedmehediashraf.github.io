@@ -30,6 +30,15 @@ input{width:100%;background:#0a1120;border:1px solid #2a3a5f;color:white;border-
 <div class="card"><div class="label">Revenue result</div><h3>Baseline vs current</h3><p class="muted">Impression, click, call, lead, customer, revenue. Owner er real baseline boshaile proof dekhabe.</p><button onclick="window.print()" style="background:#7c5cff;color:white;border:0;padding:12px 16px;border-radius:13px">Report print / PDF</button></div>
 </div></section>
 
+<section class="page" id="demo"><div class="label">Live demo · Loftique</div><h2 style="font-size:clamp(28px,5vw,44px)">Analysis → Pitch → Growth → Profit</h2>
+<div class="list">
+<div class="card"><div class="label">Step 1 · Analysis</div><h3>Social strong, search proof durbol</h3><p class="muted">Facebook 54K, Instagram 19K. Offer strong: ৳2,999+ free delivery, 6-hour express. Kintu gift intent search/AI prompt e mention proof nai, public review kom.</p></div>
+<div class="card"><div class="label">Step 2 · Pitch</div><h3>“Social e customer ache, Google/AI search e taka leak hocche.”</h3><p class="muted">Client ke software na. Problem, 90-day plan, paid pilot, advance.</p></div>
+<div class="card"><div class="label">Step 3 · Data nao</div><h3>Shopify + GA4 + Search Console + Meta</h3><p class="muted">Monthly order, revenue, AOV, margin, best product, ad spend. Baseline lock.</p></div>
+<div class="card"><div class="label">Step 4 · Growth kaj</div><h3>30 din fix · 60 din content · 90 din scale</h3><p class="muted">Girlfriend/anniversary/birthday/corporate gift page, schema, review system, unboxing content, weekly AI mention test.</p></div>
+<div class="card"><div class="label">Step 5 · Revenue proof</div><h3>Baseline vs current</h3><p class="muted">Impression → click → order → revenue. Model: 20,000 impression × 3.5% CTR × 5% order × ৳1,500 = ৳52,500/month model. Real number client data theke.</p></div>
+<div class="card"><div class="label">Step 6 · Tomar profit</div><h3>Paid audit + monthly retainer + upsell</h3><p class="muted">Advance chara kaj na. Ad/software cost client er. 5 client × monthly retainer = recurring income. Revenue proof thakle renewal.</p></div>
+</div></section>
 <section class="page" id="test"><h2>Jekono company test</h2><div class="calc">
 <div class="card"><label>Company name<input id="co" value="Wood Fire"></label><label>Website<input id="site" value="https://woodfirebd.com/"></label><label>Rating<input id="rating" type="number" value="4.2" step="0.1"></label><label>Reviews<input id="reviews" type="number" value="526"></label><label>Competitor rating<input id="crating" type="number" value="4.8" step="0.1"></label><label>Competitor reviews<input id="creviews" type="number" value="5600"></label>
 <label><input id="hasweb" type="checkbox" checked style="width:auto"> Website ache</label><br><label><input id="hasfaq" type="checkbox" style="width:auto"> FAQ ache</label><br><label><input id="hasschema" type="checkbox" style="width:auto"> Schema ache</label></div>
@@ -48,7 +57,7 @@ input{width:100%;background:#0a1120;border:1px solid #2a3a5f;color:white;border-
 <div class="card"><b>Offer</b><p class="muted">Kar problem, ki result.</p></div><div class="card"><b>Funnel math</b><p class="muted">Click theke revenue.</p></div><div class="card"><b>SEO</b><p class="muted">Money page + local.</p></div><div class="card"><b>AEO/GEO</b><p class="muted">AI mention + citation.</p></div><div class="card"><b>Content</b><p class="muted">Hook, proof, CTA.</p></div><div class="card"><b>Ads</b><p class="muted">CAC, ROAS, kill rule.</p></div><div class="card"><b>Sales</b><p class="muted">Baseline, pilot, advance.</p></div><div class="card"><b>Report</b><p class="muted">Baseline vs current.</p></div>
 </div></section>
 </div>
-<nav class="nav"><button class="active" data-p="home">Home</button><button data-p="client">Client</button><button data-p="test">Test</button><button data-p="intake">Intake</button><button data-p="profit">Profit</button><button data-p="learn">Shikho</button></nav>
+<nav class="nav"><button class="active" data-p="home">Home</button><button data-p="client">Client</button><button data-p="demo">Live Demo</button><button data-p="test">Test</button><button data-p="intake">Intake</button><button data-p="profit">Profit</button><button data-p="learn">Shikho</button></nav>
 <script>
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(b.dataset.p).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');scrollTo(0,0)});
 function calc(){let i=+imp.value,c=+ctr.value/100,l=+lead.value/100,cl=+close.value/100,a=+aov.value;let clicks=i*c,leads=clicks*l,cust=leads*cl,r=cust*a;rev.textContent='৳'+Math.round(r).toLocaleString();detail.textContent=`${Math.round(clicks)} click → ${leads.toFixed(1)} lead → ${cust.toFixed(1)} customer`}
