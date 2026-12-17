@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Pinyon+Script&family=Marcellus&family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}body{font-family:'Hind Siliguri',sans-serif;background:#0d0b09;color:#f3ead9}
-header{padding:44px 20px 26px;text-align:center;background:radial-gradient(900px 420px at 50% -10%,#4a3517,#0d0b09 70%)}
+header{position:relative;overflow:hidden;padding:64px 20px 26px;text-align:center;background:radial-gradient(900px 420px at 50% -10%,#4a3517,#0d0b09 70%)}
 h1{font-family:'Playfair Display',serif;font-size:clamp(30px,6vw,54px)}
 h1 .gold{background:linear-gradient(100deg,#8a6420,#f6d98a 40%,#b8862e 60%,#ffe9b0);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{opacity:.85;max-width:640px;margin:12px auto 0;font-size:17px;line-height:1.6}
@@ -50,8 +50,14 @@ input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px soli
 .pc b{font-size:36px;color:#e9c46a}.pc ul{list-style:none;padding:14px 0;line-height:2;opacity:.9}
 footer{text-align:center;padding:26px;opacity:.65;font-size:14px}
 @media print{body>*{display:none}#stage{display:block}}
+#gl{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+header>*{position:relative;z-index:2}
+.card{transform-style:preserve-3d;will-change:transform}
+.tile{transform-style:preserve-3d;will-change:transform}
+.reveal{opacity:0;transform:translateY(36px)}
+@media(prefers-reduced-motion:reduce){.petal{display:none}.reveal{opacity:1;transform:none}}
 </style></head><body>
-<header><h1>Premium <span class="gold">Digital Invitation</span></h1>
+<header id="hero"><canvas id="gl"></canvas><h1>Premium <span class="gold">Digital Invitation</span></h1>
 <p class="sub">বিয়ে, নিকাহ, হলুদ, রিসেপশন, জন্মদিন — <b>100 premium design</b>. নিজের মতো সাজান, ছবি বসান, download করে WhatsApp-এ পাঠান। Preview সম্পূর্ণ free.</p></header>
 <div class="bar"><div class="chips" id="chips"></div><input class="search" id="q" placeholder="Design search korun… (rose, emerald, nikah)"></div>
 <div class="grid" id="grid"></div>
@@ -72,7 +78,7 @@ footer{text-align:center;padding:26px;opacity:.65;font-size:14px}
  <label>Font style</label><select id="f-font"><option value="">Design er font</option><option value="0">Classic Serif</option><option value="1">Romantic Script</option><option value="2">Elegant Script</option><option value="3">Modern Marcellus</option></select>
  </div></div>
 <h2 style="text-align:center;font-family:'Playfair Display',serif;font-size:32px;padding-top:20px">Package</h2>
-<div class="price">
+<div class="price reveal">
  <div class="pc"><h3>Classic</h3><b>৳299</b><ul><li>1 occasion, 100 design</li><li>Download PNG + share link</li><li>নিজে edit যেকোনো সময়</li></ul></div>
  <div class="pc hot"><h3>Premium ⭐</h3><b>৳599</b><ul><li>সব occasion এক link-এ</li><li>Countdown + map + RSVP*</li><li>Priority help WhatsApp</li></ul></div>
  <div class="pc"><h3>Royal</h3><b>৳999</b><ul><li>Custom design আপনার থিমে</li><li>আমরা বানিয়ে দেব</li><li>সব Premium সুবিধা</li></ul></div>
@@ -107,7 +113,7 @@ function render(){const d=DESIGNS[S.design-1];$("card").innerHTML=cardHTML(d,S,f
 $("wa").href="https://wa.me/8801918151918?text="+encodeURIComponent("Assalamu alaikum, invitation design: "+d.name+" ("+d.cat+") order korte chai.");}
 let cat="All";
 function chips(){$("chips").innerHTML=["All",...CATS].map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c}';chips();grid()">${c}</button>`).join("")}
-function grid(){const q=$("q").value.toLowerCase();const list=DESIGNS.filter(d=>(cat==="All"||d.cat===cat)&&(d.name+" "+d.cat+" "+d.pal[0]+" "+d.motif).toLowerCase().includes(q));
+function grid(){const q=$("q").value.toLowerCase();const list=[...DESIGNS].sort((a,b)=>((a.id*37)%100)-((b.id*37)%100)).filter(d=>(cat==="All"||d.cat===cat)&&(d.name+" "+d.cat+" "+d.pal[0]+" "+d.motif).toLowerCase().includes(q));
 $("grid").innerHTML=list.map(d=>`<div class="tile" onclick="pick(${d.id})"><div class="mini">${cardHTML(d,{...S,accent:"",font:null,photo:""},true)}</div><div class="nm"><b>${d.id}. ${d.name}</b><span>${d.cat} • ${d.pal[0]} • ${d.motif}</span></div></div>`).join("")||"<p>Kono design nai.</p>"}
 function pick(id){S.design=id;$("f-design").value=id;render();document.getElementById("stage").scrollIntoView({behavior:"smooth"})}
 $("f-design").innerHTML=DESIGNS.map(d=>`<option value="${d.id}">${d.id}. ${d.name} — ${d.cat}</option>`).join("");
@@ -137,4 +143,42 @@ if(S.photo){const im=new Image();im.onload=()=>{x.save();x.beginPath();x.arc(540
 if(location.hash.length>10){try{Object.assign(S,JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1))))));
 ["kicker","n1","n2","date","venue","msg"].forEach(k=>$("f-"+k).value=S[k]);$("f-design").value=S.design}catch(e){}}
 chips();grid();render();
+</script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+// 3D hero: gold particle field + rotating rings (Three.js)
+(function(){const cv=document.getElementById('gl');if(!cv||!window.THREE)return;
+const r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,1,.1,100);cam.position.z=14;
+const N=900,pos=new Float32Array(N*3);
+for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*34;pos[i*3+1]=(Math.random()-.5)*16;pos[i*3+2]=(Math.random()-.5)*10}
+const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const pts=new THREE.Points(geo,new THREE.PointsMaterial({color:0xe9c46a,size:.07,transparent:true,opacity:.85}));sc.add(pts);
+const ringM=new THREE.MeshStandardMaterial({color:0xd4af37,metalness:.9,roughness:.25});
+const ring1=new THREE.Mesh(new THREE.TorusGeometry(3.4,.07,16,120),ringM);ring1.position.set(-6.5,0,-2);sc.add(ring1);
+const ring2=new THREE.Mesh(new THREE.TorusGeometry(2.6,.06,16,120),ringM);ring2.position.set(6.8,.4,-2);sc.add(ring2);
+sc.add(new THREE.AmbientLight(0xffffff,.7));const pl=new THREE.PointLight(0xffe9b0,1.6,60);pl.position.set(0,4,8);sc.add(pl);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function size(){const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function loop(t){requestAnimationFrame(loop);if(reduced)return;
+pts.rotation.y=t*.00004;ring1.rotation.x=t*.0006;ring1.rotation.y=t*.0009;
+ring2.rotation.x=-t*.0005;ring2.rotation.y=t*.0007;
+cam.position.x+=((mx*3)-cam.position.x)*.04;cam.position.y+=((-my*2)-cam.position.y)*.04;cam.lookAt(0,0,0);
+r.render(sc,cam)})(0);})();
+// Motion: GSAP entrance + scroll reveal + 3D tilt
+if(window.gsap){gsap.registerPlugin(ScrollTrigger);
+gsap.from('header h1',{y:44,opacity:0,duration:1.1,ease:'power3.out'});
+gsap.from('header .sub',{y:28,opacity:0,duration:1,delay:.25,ease:'power3.out'});
+gsap.utils.toArray('.reveal').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 85%'}}));}
+function tilt(el,max){if(!el)return;el.addEventListener('pointermove',e=>{const b=el.getBoundingClientRect();
+const rx=((e.clientY-b.top)/b.height-.5)*-max,ry=((e.clientX-b.left)/b.width-.5)*max;
+el.style.transform=`perspective(1100px) rotateX(${rx}deg) rotateY(${ry}deg)`});
+el.addEventListener('pointerleave',()=>el.style.transform='')}
+tilt(document.getElementById('card'),7);
+document.addEventListener('pointerover',e=>{const t=e.target.closest('.tile');if(t&&!t.dataset.tilt){t.dataset.tilt=1;tilt(t,9)}});
+addEventListener('scroll',()=>{const h=document.getElementById('hero');if(h)h.style.backgroundPositionY=(scrollY*.35)+'px'},{passive:true});
 </script></body></html>
