@@ -30,6 +30,11 @@ input{width:100%;background:#0a1120;border:1px solid #2a3a5f;color:white;border-
 <div class="card"><div class="label">Revenue result</div><h3>Baseline vs current</h3><p class="muted">Impression, click, call, lead, customer, revenue. Owner er real baseline boshaile proof dekhabe.</p><button onclick="window.print()" style="background:#7c5cff;color:white;border:0;padding:12px 16px;border-radius:13px">Report print / PDF</button></div>
 </div></section>
 
+<section class="page" id="test"><h2>Jekono company test</h2><div class="calc">
+<div class="card"><label>Company name<input id="co" value="Wood Fire"></label><label>Website<input id="site" value="https://woodfirebd.com/"></label><label>Rating<input id="rating" type="number" value="4.2" step="0.1"></label><label>Reviews<input id="reviews" type="number" value="526"></label><label>Competitor rating<input id="crating" type="number" value="4.8" step="0.1"></label><label>Competitor reviews<input id="creviews" type="number" value="5600"></label>
+<label><input id="hasweb" type="checkbox" checked style="width:auto"> Website ache</label><br><label><input id="hasfaq" type="checkbox" style="width:auto"> FAQ ache</label><br><label><input id="hasschema" type="checkbox" style="width:auto"> Schema ache</label></div>
+<div class="card"><div class="label">Visibility score</div><div class="big" id="tscore">57</div><p id="tproblem"></p><p class="muted">Real audit er jonno company name + website amake pathao. Agent internet theke fetch kore full report banabe.</p></div>
+</div></section>
 <section class="page" id="intake"><h2>Client theke ja lagbe</h2><div class="card">
 <div class="check">✓ Website / CMS access</div><div class="check">✓ Google Business Profile</div><div class="check">✓ Search Console + GA4</div><div class="check">✓ Facebook / Instagram page</div><div class="check">✓ Service, price, margin, average order</div><div class="check">✓ Monthly lead, sale, revenue baseline</div><div class="check">✓ Close rate + capacity</div><div class="check">✓ Competitor 3-5 + review/proof</div>
 </div></section>
@@ -43,9 +48,10 @@ input{width:100%;background:#0a1120;border:1px solid #2a3a5f;color:white;border-
 <div class="card"><b>Offer</b><p class="muted">Kar problem, ki result.</p></div><div class="card"><b>Funnel math</b><p class="muted">Click theke revenue.</p></div><div class="card"><b>SEO</b><p class="muted">Money page + local.</p></div><div class="card"><b>AEO/GEO</b><p class="muted">AI mention + citation.</p></div><div class="card"><b>Content</b><p class="muted">Hook, proof, CTA.</p></div><div class="card"><b>Ads</b><p class="muted">CAC, ROAS, kill rule.</p></div><div class="card"><b>Sales</b><p class="muted">Baseline, pilot, advance.</p></div><div class="card"><b>Report</b><p class="muted">Baseline vs current.</p></div>
 </div></section>
 </div>
-<nav class="nav"><button class="active" data-p="home">Home</button><button data-p="client">Client</button><button data-p="intake">Intake</button><button data-p="profit">Profit</button><button data-p="learn">Shikho</button></nav>
+<nav class="nav"><button class="active" data-p="home">Home</button><button data-p="client">Client</button><button data-p="test">Test</button><button data-p="intake">Intake</button><button data-p="profit">Profit</button><button data-p="learn">Shikho</button></nav>
 <script>
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(b.dataset.p).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');scrollTo(0,0)});
 function calc(){let i=+imp.value,c=+ctr.value/100,l=+lead.value/100,cl=+close.value/100,a=+aov.value;let clicks=i*c,leads=clicks*l,cust=leads*cl,r=cust*a;rev.textContent='৳'+Math.round(r).toLocaleString();detail.textContent=`${Math.round(clicks)} click → ${leads.toFixed(1)} lead → ${cust.toFixed(1)} customer`}
-document.querySelectorAll('input').forEach(x=>x.oninput=calc);calc();
+function test(){let s=0;s+=hasweb.checked?20:0;s+=hasfaq.checked?15:0;s+=hasschema.checked?15:0;s+=Math.min(20,(+rating.value||0)/5*20);s+=Math.min(15,Math.log10((+reviews.value||0)+1)/4*15);let gap=(+creviews.value||0)>0?(+reviews.value||0)/(+creviews.value):1;s+=Math.min(15,gap*15);tscore.textContent=Math.round(s);tproblem.textContent=co.value+': '+(hasfaq.checked?'':'FAQ nai. ')+(hasschema.checked?'':'Schema nai. ')+'Competitor review proof '+(gap<1?Math.round(1/Math.max(gap,.01))+'x beshi.':'kom.')+' Next: website fix, review proof, AI mention test.'}
+document.querySelectorAll('input').forEach(x=>x.oninput=()=>{calc();test()});calc();test();
 </script></body></html>
