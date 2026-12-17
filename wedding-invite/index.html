@@ -55,6 +55,28 @@ header>*{position:relative;z-index:2}
 .card{transform-style:preserve-3d;will-change:transform}
 .tile{transform-style:preserve-3d;will-change:transform}
 .reveal{opacity:0;transform:translateY(36px)}
+.wm{position:absolute;inset:0;z-index:5;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wm span{transform:rotate(-32deg);font-size:clamp(34px,9vw,64px);font-weight:800;letter-spacing:8px;color:rgba(255,255,255,.28);text-shadow:0 2px 14px rgba(0,0,0,.45);white-space:nowrap}
+.locked-blur{filter:blur(1.2px) saturate(.85)}
+.invite{max-width:760px;margin:10px auto 50px;padding:0 16px}
+.invite h2{text-align:center;font-family:'Playfair Display',serif;font-size:32px;margin:34px 0 6px}
+.invite .note{text-align:center;opacity:.75;margin-bottom:18px;line-height:1.6}
+.sec{position:relative;overflow:hidden;border-radius:22px;padding:56px 28px;text-align:center;margin:18px 0;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid #3a2c16}
+.sec h3{font-family:'Marcellus',serif;letter-spacing:3px;text-transform:uppercase;font-size:15px;opacity:.85}
+.sec .big{font-size:clamp(34px,8vw,56px);line-height:1.2;margin:14px 0}
+.sec p{line-height:1.8;opacity:.92;white-space:pre-line}
+.count{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.count div{background:rgba(0,0,0,.28);border:1px solid var(--ac);border-radius:14px;padding:14px 10px;min-width:72px}
+.count b{display:block;font-size:30px}.count span{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.8}
+.ev{display:grid;gap:14px;margin-top:20px}@media(min-width:640px){.ev{grid-template-columns:repeat(3,1fr)}}
+.ev div{background:rgba(0,0,0,.25);border:1px solid var(--ac);border-radius:16px;padding:22px 14px}
+.ev b{font-family:'Playfair Display',serif;font-size:22px;display:block;margin-bottom:8px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.gal div{aspect-ratio:1;border-radius:14px;background:linear-gradient(145deg,var(--ac),transparent 70%);border:1px solid var(--ac);display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden}
+.gal img{width:100%;height:100%;object-fit:cover}
+.sec input,.sec select,.sec textarea{background:rgba(0,0,0,.35)}
+.unlock{background:#1d1509;border:1px dashed #d9ab4e;border-radius:16px;padding:18px;margin-top:14px;line-height:1.7}
+body.locked .invite,body.locked #card{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 @media(prefers-reduced-motion:reduce){.petal{display:none}.reveal{opacity:1;transform:none}}
 </style></head><body>
 <header id="hero"><canvas id="gl"></canvas><h1>Premium <span class="gold">Digital Invitation</span></h1>
@@ -63,8 +85,9 @@ header>*{position:relative;z-index:2}
 <div class="grid" id="grid"></div>
 <div class="wrap" id="stage">
  <div><div class="card" id="card"></div>
- <button class="btn gold-b" onclick="downloadPNG()">⬇ Download PNG (Free Preview)</button>
- <button class="btn ghost" onclick="shareLink()">🔗 Share Link Copy</button>
+ <button class="btn gold-b" id="dlbtn" onclick="downloadPNG()">🔒 Download PNG (Payment-er por unlock)</button>
+ <button class="btn ghost" id="sharebtn" onclick="shareLink()">🔒 Share Link (Payment-er por unlock)</button>
+ <div class="unlock"><b>Preview free, kintu watermark ache.</b><br>Payment: bKash/Nagad-e package-er taka pathiye <b>TrxID WhatsApp-e pathan</b>. Verify hole unlock code paben. Code bosale watermark uthbe, download + share khulbe.<br><label>Unlock code</label><input id="f-code" placeholder="Code bosan"><button class="btn gold-b" onclick="unlock()">Unlock করুন</button><p id="lockmsg" style="margin-top:8px"></p></div>
  <a class="btn ghost" id="wa" target="_blank">💬 WhatsApp-e Order / Help</a></div>
  <div class="panel"><h2>নিজের মতো সাজান</h2>
  <label>Design</label><select id="f-design"></select>
@@ -73,17 +96,21 @@ header>*{position:relative;z-index:2}
  <label>তারিখ ও সময়</label><input id="f-date">
  <label>Venue / ঠিকানা</label><textarea id="f-venue" rows="2"></textarea>
  <label>বার্তা</label><textarea id="f-msg" rows="2"></textarea>
+ <label>Countdown date/time</label><input type="datetime-local" id="f-when">
+ <label>Holud</label><input id="f-holud"><label>Nikah / Biye</label><input id="f-nikah"><label>Reception</label><input id="f-reception">
+ <label>Map link (Google Maps)</label><input id="f-map" placeholder="https://maps.google.com/...">
  <label>ছবি</label><input type="file" id="f-photo" accept="image/*">
  <label>Accent রঙ</label><input type="color" id="f-accent" value="#c9a227">
  <label>Font style</label><select id="f-font"><option value="">Design er font</option><option value="0">Classic Serif</option><option value="1">Romantic Script</option><option value="2">Elegant Script</option><option value="3">Modern Marcellus</option></select>
  </div></div>
+<section class="invite" id="invite"></section>
 <h2 style="text-align:center;font-family:'Playfair Display',serif;font-size:32px;padding-top:20px">Package</h2>
 <div class="price reveal">
  <div class="pc"><h3>Classic</h3><b>৳299</b><ul><li>1 occasion, 100 design</li><li>Download PNG + share link</li><li>নিজে edit যেকোনো সময়</li></ul></div>
- <div class="pc hot"><h3>Premium ⭐</h3><b>৳599</b><ul><li>সব occasion এক link-এ</li><li>Countdown + map + RSVP*</li><li>Priority help WhatsApp</li></ul></div>
+ <div class="pc hot"><h3>Premium ⭐</h3><b>৳599</b><ul><li>সব occasion এক link-এ</li><li>Scroll invitation: countdown + map + RSVP</li><li>Priority help WhatsApp</li></ul></div>
  <div class="pc"><h3>Royal</h3><b>৳999</b><ul><li>Custom design আপনার থিমে</li><li>আমরা বানিয়ে দেব</li><li>সব Premium সুবিধা</li></ul></div>
 </div>
-<footer>ASH Creations • Preview free, payment bKash/Nagad • *RSVP/map Premium activation-এর পর</footer>
+<footer>ASH Creations • Preview free, payment bKash/Nagad • RSVP + map scroll invitation-e ache</footer>
 <script>
 const CATS=["Wedding","Nikah","Holud","Reception","Birthday","Anniversary","Baby Shower","Corporate"];
 const PAL=[["Ivory Gold","#fbf6ea","#3d2c12","#c9a227"],["Emerald Royal","#0c2b21","#f2e8cf","#d4af37"],["Blush Rose","#fdf0ee","#5a2430","#c97b84"],["Midnight Navy","#0e1a33","#eef1f8","#c9a227"],["Maroon Banarasi","#420d18","#f7e3c3","#e0aa4e"],["Sage Garden","#eef2e6","#2f4231","#8aa06a"],["Champagne","#f7ecd7","#4a3a1c","#b8862e"],["Dusty Blue","#e8eef5","#26384f","#7d9bbd"],["Lavender Mist","#f1ecfa","#3c2d5a","#9a7fc9"],["Terracotta","#fbeee4","#5c2e1a","#c96f3f"],["Black Pearl","#111111","#f5efe2","#d4af37"],["Rosewood","#2b1215","#f6e3d8","#d29a7a"],["Mint Cream","#ecf7f0","#1e4034","#5fae8d"],["Peach Sorbet","#fff1e6","#6b3a22","#e79a6b"],["Royal Purple","#241038","#f0e6ff","#c9a2e8"],["Olive Brass","#232a16","#f0ecd8","#b8a24e"],["Coral Reef","#fff0ec","#5f2b24","#e77a63"],["Slate Silver","#eceff2","#2b333c","#9aa7b4"],["Burgundy Velvet","#330a14","#f9e8dd","#cf9a5b"],["Teal Jewel","#07332f","#e2f2ec","#d4af37"],["Cream Minimal","#faf7f0","#222222","#a08c5a"],["Pink Champagne","#fdeef2","#5a2438","#d98aa5"],["Forest Gold","#12261a","#efe6cc","#c9a227"],["Sand Dune","#f4ead8","#4d3b22","#b08d57"],["Indigo Night","#191936","#e8e8f7","#a8a8e0"]];
@@ -99,31 +126,60 @@ const ORN={
 "Art Deco":'<svg class="orn" viewBox="0 0 100 40" fill="none" stroke="currentColor"><path d="M50 4 L62 20 L50 36 L38 20Z"/><path d="M14 20h24M62 20h24"/><circle cx="50" cy="20" r="3"/></svg>',
 "Mandala":'<svg class="orn" viewBox="0 0 100 40" fill="none" stroke="currentColor"><circle cx="50" cy="20" r="14"/><circle cx="50" cy="20" r="7"/><path d="M50 2v6M50 32v6M28 20h8M64 20h8"/></svg>',
 "Minimal Line":'<svg class="orn" viewBox="0 0 100 40" fill="none" stroke="currentColor"><path d="M8 20h34M58 20h34"/><path d="M50 12l6 8-6 8-6-8Z"/></svg>'};
-let S={design:2,kicker:"Together with their families",n1:"Arif",n2:"Nusrat",date:"Saturday, 14 February 2027 • 7:00 PM",venue:"Grand Ballroom, Dhaka\nReception to follow",msg:"আপনার উপস্থিতি আমাদের আনন্দ পূর্ণ করবে।",accent:"",font:null,photo:""};
+let S={design:2,kicker:"Together with their families",n1:"Arif",n2:"Nusrat",date:"Saturday, 14 February 2027 • 7:00 PM",venue:"Grand Ballroom, Dhaka\nReception to follow",msg:"আপনার উপস্থিতি আমাদের আনন্দ পূর্ণ করবে।",accent:"",font:null,photo:"",when:"2027-02-14T19:00",holud:"12 Feb 2027 4:00 PM\nBride home, Dhaka",nikah:"14 Feb 2027 7:00 PM\nGrand Ballroom, Dhaka",reception:"15 Feb 2027 7:30 PM\nGrand Ballroom, Dhaka",map:"https://www.google.com/maps/search/?api=1&query=Grand+Ballroom+Dhaka"};
 const $=id=>document.getElementById(id);
 function esc(t){return String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function cardHTML(d,s,mini){const ac=s.accent||d.pal[3];const petals=mini?"":Array.from({length:10},(_,i)=>`<span class="petal" style="left:${6+i*10}%;animation-duration:${7+i}s;animation-delay:${i*.7}s"></span>`).join("");
 return `<div style="position:absolute;inset:0;background:linear-gradient(160deg,${d.pal[1]},${d.pal[1]} 55%,${ac}40);color:${d.pal[2]};--ac:${ac};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9% 10%">${petals}<div class="frame"></div><div class="frame2"></div>
-${s.photo&&!mini?`<img class="photo" src="${s.photo}">`:""}${ORN[d.motif]}
+${mini||UNLOCKED?"":'<div class="wm"><span>PREVIEW • PREVIEW</span></div>'}${s.photo&&!mini?`<img class="photo" src="${s.photo}">`:""}${ORN[d.motif]}
 <div class="kicker">${esc(s.kicker)}</div>
 <div class="names" style="font-family:${FONTS[s.font??d.font]}">${esc(s.n1)} <span class="amp">&</span> ${esc(s.n2)}</div>
 <div class="rule"></div><div class="date">${esc(s.date)}</div>
 <div class="venue">${esc(s.venue)}</div><div class="msg">${esc(s.msg)}</div></div>`}
+let UNLOCKED=localStorage.getItem("wi-unlocked")==="1";
+const DEMO_CODES=["ASH-DEMO-2026"]; // demo code; real code payment verify-er por ASH dibe (WhatsApp TrxID)
+function unlock(){const v=$("f-code").value.trim().toUpperCase();
+if(DEMO_CODES.includes(v)||/^ASH-\d{4,}$/.test(v)){UNLOCKED=true;localStorage.setItem("wi-unlocked","1");$("lockmsg").textContent="✅ Unlock hoise! Watermark uthse, download + share khula.";}
+else $("lockmsg").textContent="❌ Code vul. Payment kore TrxID WhatsApp-e pathan, code paben.";
+applyLock();render()}
+function applyLock(){document.body.classList.toggle("locked",!UNLOCKED);
+$("dlbtn").textContent=UNLOCKED?"⬇ Download PNG":"🔒 Download PNG (Payment-er por unlock)";
+$("sharebtn").textContent=UNLOCKED?"🔗 Share Link Copy":"🔒 Share Link (Payment-er por unlock)"}
+function inviteHTML(){const d=DESIGNS[S.design-1],ac=S.accent||d.pal[3];
+const bg=`background:linear-gradient(165deg,${d.pal[1]},${d.pal[1]} 60%,${ac}45);color:${d.pal[2]};--ac:${ac}`;
+const wm=UNLOCKED?"":'<div class="wm"><span>PREVIEW</span></div>';
+const sec=(inner)=>`<div class="sec reveal" style="${bg}">${wm}<div class="frame"></div><div class="frame2"></div>${inner}</div>`;
+return `<h2>Scroll Invitation Preview</h2><p class="note">Guest link khulle emon scroll kore dekhbe — ek page card na, pura invitation website.</p>`
++sec(`${ORN[d.motif]}<div class="kicker">${esc(S.kicker)}</div><div class="big" style="font-family:${FONTS[S.font??d.font]}">${esc(S.n1)} <span class="amp">&</span> ${esc(S.n2)}</div><div class="rule"></div><p>${esc(S.date)}\n${esc(S.venue)}</p><p style="margin-top:12px">↓ Scroll করুন</p>`)
++sec(`<h3>The Couple</h3>${S.photo?`<img class="photo" src="${S.photo}" style="margin-top:16px">`:""}<div class="big" style="font-family:${FONTS[S.font??d.font]}">${esc(S.n1)} & ${esc(S.n2)}</div><p>${esc(S.msg)}</p>`)
++sec(`<h3>Countdown</h3><div class="count" id="count"></div><p style="margin-top:14px">${esc(S.date)}</p>`)
++sec(`<h3>Events</h3><div class="ev"><div><b>🌼 Holud</b><p>${esc(S.holud)}</p></div><div><b>💍 Nikah / Biye</b><p>${esc(S.nikah)}</p></div><div><b>🎉 Reception</b><p>${esc(S.reception)}</p></div></div>`)
++sec(`<h3>Venue</h3><div class="big" style="font-family:'Playfair Display',serif;font-size:30px">${esc(S.venue)}</div><a class="btn gold-b" target="_blank" href="${esc(S.map)}">📍 Google Maps-e Dekhun</a>`)
++sec(`<h3>Gallery</h3><div class="gal">${[0,1,2,3,4,5].map(i=>`<div>${S.photo&&i===0?`<img src="${S.photo}">`:"✦"}</div>`).join("")}</div><p style="margin-top:12px">Payment-er por nijer chobi gallery-te bosbe.</p>`)
++sec(`<h3>RSVP</h3><p>Asben kina janiye din</p><label>Apnar naam</label><input id="r-name"><label>Koyjon asben?</label><select id="r-num"><option>1</option><option>2</option><option>3</option><option>4+</option></select><button class="btn gold-b" onclick="rsvp()">✅ RSVP Pathan (WhatsApp)</button>`)
++sec(`${ORN[d.motif]}<div class="big" style="font-family:${FONTS[S.font??d.font]}">${esc(S.n1)} & ${esc(S.n2)}</div><p>Apnar doa o uposthiti kamona kori।\n— Poribarer pokkho theke</p><p style="margin-top:16px;opacity:.7">ASH Creations</p>`)}
+function rsvp(){const n=$("r-name").value||"Guest",num=$("r-num").value;
+open("https://wa.me/8801918151918?text="+encodeURIComponent("RSVP: "+n+", "+num+" jon asbo. Invitation: "+S.n1+" & "+S.n2),"_blank")}
+function tick(){const el=$("count");if(!el)return;let ms=new Date(S.when)-new Date();if(ms<0)ms=0;
+const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sec=Math.floor(ms/1e3)%60;
+el.innerHTML=[[d,"Days"],[h,"Hours"],[m,"Minutes"],[sec,"Seconds"]].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("")}
+setInterval(tick,1000);
 function render(){const d=DESIGNS[S.design-1];$("card").innerHTML=cardHTML(d,S,false);
+ $("invite").innerHTML=inviteHTML();tick();
 $("wa").href="https://wa.me/8801918151918?text="+encodeURIComponent("Assalamu alaikum, invitation design: "+d.name+" ("+d.cat+") order korte chai.");}
 let cat="All";
 function chips(){$("chips").innerHTML=["All",...CATS].map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c}';chips();grid()">${c}</button>`).join("")}
 function grid(){const q=$("q").value.toLowerCase();const list=[...DESIGNS].sort((a,b)=>((a.id*37)%100)-((b.id*37)%100)).filter(d=>(cat==="All"||d.cat===cat)&&(d.name+" "+d.cat+" "+d.pal[0]+" "+d.motif).toLowerCase().includes(q));
-$("grid").innerHTML=list.map(d=>`<div class="tile" onclick="pick(${d.id})"><div class="mini">${cardHTML(d,{...S,accent:"",font:null,photo:""},true)}</div><div class="nm"><b>${d.id}. ${d.name}</b><span>${d.cat} • ${d.pal[0]} • ${d.motif}</span></div></div>`).join("")||"<p>Kono design nai.</p>"}
+$("grid").innerHTML=list.map(d=>`<div class="tile" onclick="pick(${d.id})"><div class="mini">${cardHTML(d,{...S,accent:"",font:null,photo:"",when:"2027-02-14T19:00",holud:"12 Feb 2027 4:00 PM\nBride home, Dhaka",nikah:"14 Feb 2027 7:00 PM\nGrand Ballroom, Dhaka",reception:"15 Feb 2027 7:30 PM\nGrand Ballroom, Dhaka",map:"https://www.google.com/maps/search/?api=1&query=Grand+Ballroom+Dhaka"},true)}</div><div class="nm"><b>${d.id}. ${d.name}</b><span>${d.cat} • ${d.pal[0]} • ${d.motif}</span></div></div>`).join("")||"<p>Kono design nai.</p>"}
 function pick(id){S.design=id;$("f-design").value=id;render();document.getElementById("stage").scrollIntoView({behavior:"smooth"})}
 $("f-design").innerHTML=DESIGNS.map(d=>`<option value="${d.id}">${d.id}. ${d.name} — ${d.cat}</option>`).join("");
 $("f-design").onchange=e=>{S.design=+e.target.value;render()};
-[["f-kicker","kicker"],["f-n1","n1"],["f-n2","n2"],["f-date","date"],["f-venue","venue"],["f-msg","msg"]].forEach(([i,k])=>{$(i).value=S[k];$(i).addEventListener("input",e=>{S[k]=e.target.value;render()})});
+[["f-kicker","kicker"],["f-n1","n1"],["f-n2","n2"],["f-date","date"],["f-venue","venue"],["f-msg","msg"],["f-when","when"],["f-holud","holud"],["f-nikah","nikah"],["f-reception","reception"],["f-map","map"]].forEach(([i,k])=>{$(i).value=S[k];$(i).addEventListener("input",e=>{S[k]=e.target.value;render()})});
 $("f-accent").oninput=e=>{S.accent=e.target.value;render()};
 $("f-font").onchange=e=>{S.font=e.target.value===""?null:+e.target.value;render()};
 $("f-photo").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{S.photo=r.result;render()};r.readAsDataURL(f)};
 $("q").oninput=grid;
-function shareLink(){const{photo,...rest}=S;const url=location.origin+location.pathname+"#"+btoa(unescape(encodeURIComponent(JSON.stringify(rest))));
+function shareLink(){if(!UNLOCKED){alert("Share lock ache. Payment kore TrxID WhatsApp-e pathan, unlock code paben.");return}const{photo,...rest}=S;const url=location.origin+location.pathname+"#"+btoa(unescape(encodeURIComponent(JSON.stringify(rest))));
 if(navigator.clipboard)navigator.clipboard.writeText(url);alert("Share link copy hoise!\n"+url)}
 function wrap(x,t,cx,y,mw,lh){String(t).split("\n").forEach(line=>{const w=line.split(" ");let cur="";for(const word of w){if(x.measureText(cur+" "+word).width>mw&&cur){x.fillText(cur,cx,y);y+=lh;cur=word}else cur=cur?cur+" "+word:word}if(cur){x.fillText(cur,cx,y);y+=lh}})}
 function downloadPNG(){const d=DESIGNS[S.design-1],ac=S.accent||d.pal[3],c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d");
@@ -138,11 +194,15 @@ x.font="36px Marcellus,serif";wrap(x,S.date,540,740,900,48);
 x.font="34px 'Hind Siliguri',sans-serif";wrap(x,S.venue,540,860,880,48);
 x.font="italic 34px 'Cormorant Garamond',serif";wrap(x,S.msg,540,1030,860,46);
 x.font="24px Marcellus,serif";x.fillStyle=ac;x.fillText("✦ "+d.name.toUpperCase()+" ✦",540,1245);
+if(!UNLOCKED){x.save();x.translate(540,675);x.rotate(-.55);x.font="800 110px 'Hind Siliguri',sans-serif";x.fillStyle="rgba(120,90,20,.38)";x.fillText("PREVIEW",0,0);x.fillText("PREVIEW",0,170);x.restore();
+x.font="30px 'Hind Siliguri',sans-serif";x.fillStyle="#8a6420";x.fillText("Payment-er por watermark chara download",540,1310)}
 const a=document.createElement("a");a.download="invitation-"+d.id+".png";a.href=c.toDataURL("image/png");a.click()};
 if(S.photo){const im=new Image();im.onload=()=>{x.save();x.beginPath();x.arc(540,185,82,0,7);x.clip();x.drawImage(im,458,103,164,164);x.restore();x.strokeStyle=ac;x.lineWidth=5;x.beginPath();x.arc(540,185,82,0,7);x.stroke();draw()};im.src=S.photo}else draw()}
 if(location.hash.length>10){try{Object.assign(S,JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1))))));
-["kicker","n1","n2","date","venue","msg"].forEach(k=>$("f-"+k).value=S[k]);$("f-design").value=S.design}catch(e){}}
-chips();grid();render();
+["kicker","n1","n2","date","venue","msg","when","holud","nikah","reception","map"].forEach(k=>{if($("f-"+k))$("f-"+k).value=S[k]});$("f-design").value=S.design}catch(e){}}
+chips();grid();applyLock();render();
+document.addEventListener("contextmenu",e=>{if(!UNLOCKED&&e.target.closest("#card,.invite"))e.preventDefault()});
+document.addEventListener("dragstart",e=>{if(!UNLOCKED)e.preventDefault()});
 </script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
