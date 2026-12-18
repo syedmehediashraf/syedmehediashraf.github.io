@@ -229,7 +229,7 @@ body.shield-on .screen{filter:blur(26px) brightness(.7)}
 .pkg.sel{outline:3px solid var(--teal);box-shadow:7px 8px 0 #0E7C7B26}.pkg .top{display:flex;justify-content:space-between;align-items:baseline}
 .pkg b{font-family:'Caveat Local',Caveat,cursive;font-size:40px;color:var(--burgundy)}.pkg h3{margin:0;letter-spacing:.16em;text-transform:uppercase}
 .pkg ul{margin:10px 0 0;padding-left:20px;line-height:1.65;color:#5A4250}.pkg .who{font-weight:800;color:var(--teal)}
-.tier{position:absolute;top:10px;right:10px;z-index:5;background:#760214;color:#FCFAEF;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.cardpkgs{position:absolute;top:8px;left:8px;right:8px;z-index:6;display:flex;gap:4px;flex-wrap:wrap}.cpkg{border:0;border-radius:999px;padding:5px 7px;font-size:9px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#FCFAEF;color:#760214;cursor:pointer;box-shadow:0 2px 8px #0003}.cpkg.on{background:#760214;color:#FCFAEF}.tier{position:absolute;top:10px;right:10px;z-index:5;background:#760214;color:#FCFAEF;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .tier.premium{background:#0E7C7B}.tier.luxury{background:#47203B}
 .theme-layer{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
 .book{position:relative}.inside{position:relative;z-index:2}.cover{z-index:6}
@@ -318,7 +318,7 @@ const THEMES=['wedding','nikah','holud','reception','birthday','anniversary','ba
 DESIGNS.forEach((d,i)=>{const v=Math.floor(i/8);d.tier=v<5?'basic':(v<10?'premium':'luxury');d.theme=THEMES[d.cat]});
 const PKGS={
 en:{how:'How to buy: choose a package, tap WhatsApp, send the package name + bKash TrxID. We verify and send your unlock code. Preview is free with watermark for every package; paid unlock removes watermark and opens share + download.',
-basic:{n:'Basic',who:'For one simple event',f:['1 occasion / 1 event card','40 Basic designs to choose from','Countdown, venue map, RSVP','Share link + download after payment','No watermark after payment']},
+basic:{n:'Basic',who:'For one simple event',f:['1 occasion / 1 event card','All 100 designs, choose any card','Countdown, venue map, RSVP','Share link + download after payment','No watermark after payment']},
 premium:{n:'Premium',who:'Best for a full wedding',f:['Up to 3 events: Holud + Nikah + Reception','All 100 designs (Basic + Premium + Luxury preview)','Full occasion theme 3D animation','Countdown, venue map, RSVP','Share link + download, no watermark after payment']},
 luxury:{n:'Luxury',who:'For a custom premium feel',f:['Everything in Premium','All 100 designs + every occasion layout','Custom colour / monogram tweak by WhatsApp help','Priority support and setup help','Share link + download, no watermark after payment']},
 custom:{n:'Custom Special',who:'Special person / occasion, exactly how you want',f:['Tell us on WhatsApp what you imagine','We design it specially for that person','Any occasion, theme, colours, story','Price from ৳999, quote on WhatsApp','Share + download, no watermark']},
@@ -341,7 +341,7 @@ birthday:'<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-wi
 anniversary:'<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><circle cx="38" cy="56" r="24"/><circle cx="62" cy="56" r="24"/><path d="M50 12 l8 12-8 10-8-10Z" fill="currentColor"/></svg>',
 baby:'<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 72 a18 18 0 0 1 4-35 a24 24 0 0 1 44-6 a17 17 0 0 1 8 41Z" fill="#ffffffaa"/><path d="M76 18 l2.5 6 6 2.5-6 2.5L76 35l-2.5-6-6-2.5 6-2.5Z" fill="currentColor"/></svg>',
 corporate:'<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M50 10 L86 30 V70 L50 90 L14 70 V30Z"/><path d="M14 30 L50 50 L86 30 M50 50 V90"/></svg>'};
-function pkgOK(){const rank={basic:0,premium:1,luxury:2};return rank[PKG]>=rank[DESIGNS[SEL].tier]}
+function pkgOK(){return true} function pickCardPkg(ev,i,k){ev.stopPropagation();SEL=i;PKG=k;localStorage.setItem('wi-pkg',k);renderGrid();renderPkgs();renderBook();document.getElementById('studio').scrollIntoView({behavior:'smooth'})}
 function renderPkgs(){const P=PKGS[LANG];$('t-howpay').textContent=P.how;
 $('pkgs').innerHTML=[['basic','৳99'],['premium','৳199'],['luxury','৳399'],['custom','৳999+']].map(x=>'<div class="pkg'+(PKG===x[0]?' sel':'')+'" onclick="pickPkg(\''+x[0]+'\')"><div class="top"><h3>'+P[x[0]].n+'</h3><b>'+x[1]+'</b></div><div class="who">'+P[x[0]].who+'</div><ul>'+P[x[0]].f.map(f=>'<li>'+f+'</li>').join('')+'</ul></div>').join('')}
 function pickPkg(k){if(k==='custom'){window.open('https://wa.me/8801918151918?text='+encodeURIComponent(LANG==='bn'?'আমি Custom Special invitation চাই। স্পেশাল মানুষ/occasion এর জন্য যেভাবে চাই বানিয়ে দিতে হবে।':'I want a Custom Special invitation, made exactly how I want for a special person/occasion.'),'_blank');return}PKG=k;localStorage.setItem('wi-pkg',k);renderPkgs();renderBook()}
@@ -374,7 +374,7 @@ renderCards();renderBook()}
 function renderCards(){const t=T[LANG],q=($('q').value||'').toLowerCase(),c=$('cat').value;
 const list=DESIGNS.map((d,i)=>({d,i})).filter(x=>(c===''||x.d.cat==c)&&x.d.name.toLowerCase().includes(q));
 $('count').textContent=list.length+' '+t.designs;
-$('cards').innerHTML=list.map(x=>'<div class="card'+(x.i===SEL?' sel':'')+'" onclick="pick('+x.i+')" style="background:linear-gradient(165deg,'+x.d.p[0]+','+x.d.p[1]+');color:'+x.d.p[2]+'"><span class="tier '+x.d.tier+'">'+x.d.tier+'</span><div class="shine"></div><div class="frame"><div class="mono" style="background:'+x.d.p[2]+'">'+initials()+'</div><b>'+x.d.name+'</b><div class="orn"></div><small>'+CATS[LANG][x.d.cat]+'</small></div></div>').join('')}
+$('cards').innerHTML=list.map(x=>'<div class="card'+(x.i===SEL?' sel':'')+'" onclick="pick('+x.i+')" style="background:linear-gradient(165deg,'+x.d.p[0]+','+x.d.p[1]+');color:'+x.d.p[2]+'"><span class="cardpkgs">'+[['basic','99'],['premium','199'],['luxury','399']].map(q=>'<button class="cpkg'+(PKG===q[0]&&x.i===SEL?' on':'')+'" onclick="pickCardPkg(event,'+x.i+',\''+q[0]+'\')">'+q[0]+' ৳'+q[1]+'</button>').join('')+'<button class="cpkg" onclick="event.stopPropagation();pickPkg(\'custom\')">Custom</button></span><div class="shine"></div><div class="frame"><div class="mono" style="background:'+x.d.p[2]+'">'+initials()+'</div><b>'+x.d.name+'</b><div class="orn"></div><small>'+CATS[LANG][x.d.cat]+'</small></div></div>').join('')}
 function pick(i){SEL=i;OPEN=false;UNROLLED=false;renderCards();renderBook();document.querySelector('.stage').scrollIntoView({behavior:'smooth',block:'center'})}
 function rsvpNum(){let d=(S.rsvp||'').replace(/\D/g,'');if(d.startsWith('0'))d='88'+d;return d.length>=11?d:''}
 function renderBook(){const d=DESIGNS[SEL],t=T[LANG],p=d.p;
